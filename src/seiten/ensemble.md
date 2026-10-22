@@ -25,7 +25,7 @@
 <div class="karte__innen">
 <img class="portraet karte__vorn" src="bilder/portraet_namhyun.jpg" width="760" height="1013" alt="Namhyun Kim, Violinistin des Divites Quartetts" loading="lazy">
 <div class="karte__hinten">
-<p>Violinistin aus Südkorea, Jahrgang 1994. Konzertexamen an der Hochschule für Musik und Darstellende Kunst Frankfurt. Preisträgerin des Lipizer-Violinwettbewerbs, der Asian International Competition und des Pirastro-Pirazzi-Wettbewerbs. In Südkorea spielte sie Soundtracks für K-Pop, Serien und Filme ein. Seit 2021 im Quartett.</p>
+<p>Violinistin aus Südkorea, Jahrgang 1994. Konzertexamen an der Hochschule für Musik und Darstellende Kunst Frankfurt. Preisträgerin des Lipizer-Violinwettbewerbs, der Asian International Competition und des Pirastro-Pirazzi-Wettbewerbs. In Südkorea spielte sie Soundtracks für K-Pop, Serien und Filme ein.</p>
 </div>
 </div>
 </div>
@@ -47,7 +47,7 @@
 <div class="karte__innen">
 <img class="portraet karte__vorn" src="bilder/portraet_irina.jpg" width="760" height="1013" alt="Irina Borissova, Violinistin des Divites Quartetts, im Profil beim Spielen" loading="lazy">
 <div class="karte__hinten">
-<p>Violinistin aus Bulgarien. Solodebüt mit neun Jahren, erste Preise unter anderem bei Mozart for Young Musicians und beim Dobrin-Petkov-Wettbewerb. Konzerte in Europa und den USA, ausgezeichnete CD-Einspielungen. Seit 2013 lehrt sie an der Johannes Gutenberg-Universität Mainz. Sie spielt eine Violine von Alessandro Mezzadri aus dem Jahr 1720.</p>
+<p>Violinistin aus Bulgarien. Solodebüt mit neun Jahren. Erste Preise bei Mozart for Young Musicians, beim Koczian- und beim Dobrin-Petkov-Wettbewerb. Konzerte in Europa und den USA, ausgezeichnete CD-Einspielungen, unter anderem mit dem Blue Ribbon Award. Seit 2013 lehrt sie an der Johannes Gutenberg-Universität Mainz. Ihre Violine von Alessandro Mezzadri (1720) ist eine Leihgabe von Guarneri Hall NFP und Darnton &amp; Hersh Fine Violins, Chicago.</p>
 </div>
 </div>
 </div>
@@ -63,7 +63,7 @@
 <div class="karte__innen">
 <img class="portraet karte__vorn" src="bilder/portraet_eunseon.jpg" width="760" height="1013" alt="Eunseon Oh, Bratschistin des Divites Quartetts" loading="lazy">
 <div class="karte__hinten">
-<p>Bratschistin aus Südkorea. Orchester- und Kammermusikerfahrung sammelte sie am Theater Baden-Baden, im Festspielhaus Baden-Baden und am Theater Osnabrück. In Frankfurt unterrichtet sie Violine und Viola. Seit 2023 im Quartett.</p>
+<p>Bratschistin aus Südkorea. Orchester- und Kammermusikerfahrung sammelte sie am Theater Baden-Baden, im Festspielhaus Baden-Baden und am Theater Osnabrück. In Frankfurt unterrichtet sie Violine und Viola.</p>
 </div>
 </div>
 </div>
@@ -74,7 +74,7 @@
 <div class="karte__innen">
 <img class="portraet karte__vorn" src="bilder/portraet_carolina.jpg" width="380" height="507" alt="Karolina Rybka, Bratschistin des Divites Quartetts" loading="lazy">
 <div class="karte__hinten">
-<p>Bratschistin aus Krakau, aufgewachsen in einer Musikerfamilie. Studium in Krakau, Łódź und Aachen, heute zu Hause in Gießen. Mit der Bratsche reiste sie nach China, Brasilien, Indien, Israel, Mexiko, in die USA und in viele weitere Länder. Seit 2026 im Quartett.</p>
+<p>Bratschistin aus Krakau, aufgewachsen in einer Musikerfamilie. Studium in Krakau, Łódź und Aachen, heute zu Hause in Gießen. Mit der Bratsche reiste sie nach China, Brasilien, Indien, Israel, Mexiko, in die USA und in viele weitere Länder.</p>
 </div>
 </div>
 </div>
