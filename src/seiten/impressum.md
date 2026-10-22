@@ -19,8 +19,6 @@ Sämtliche Fotos auf dieser Seite sind eigene Aufnahmen des Divites Quartetts, m
 
 Porträt Larissa Nagel: Philippe Stier
 
-Porträt Victor aus Butzbach: eigenes Foto, Hintergrund digital erstellt
-
 Porträt Marta Danilkovich: Hans Lechner Photography
 
 Porträt Karolina Rybka: Nils Heck
