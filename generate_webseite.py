@@ -875,6 +875,9 @@ def seite_bauen(vorlage, name, titel, beschreibung, inhalt, braucht_filter,
     if name == "start":
         skripte.append('<script src="stimmen.js?v=%s" defer></script>'
                        % fingerabdruck(os.path.join(HIER, "src", "stimmen.js")))
+    if name == "ensemble":
+        skripte.append('<script src="karte.js?v=%s" defer></script>'
+                       % fingerabdruck(os.path.join(HIER, "src", "karte.js")))
     skript = "\n".join(skripte)
     # Im Suchergebnis steht der Suchtitel, auf der Seite die Ueberschrift.
     # "Kontakt" sagt einem Veranstalter, der googelt, nichts; "Streichquartett
@@ -1053,7 +1056,7 @@ def main():
                     kopiert += 1
 
         for name in ("stil.css", "termine.js", "filter.js", "video.js",
-                     "stimmen.js"):
+                     "stimmen.js", "karte.js"):
             q = os.path.join(HIER, "src", name)
             if os.path.isfile(q):
                 io.open(os.path.join(args.ausgabe, name), "w", encoding="utf-8").write(
