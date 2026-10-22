@@ -23,6 +23,8 @@ Porträt Victor aus Butzbach: eigenes Foto, Hintergrund digital erstellt
 
 Porträt Marta Danilkovich: Hans Lechner Photography
 
+Porträt Karolina Rybka: Nils Heck
+
 ## Haftung für Links
 
 Diese Seite verweist auf Ticketseiten des Veranstalters. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.
