@@ -89,5 +89,46 @@ if [ "$(git -C "$WT" rev-parse HEAD)" = "$fern" ]; then
   exit 0
 fi
 
+# Welche Seiten haben sich geaendert? Vor dem Push bestimmen, solange
+# origin/gh-pages noch auf den alten Stand zeigt.
+neu="$(git -C "$WT" rev-parse HEAD)"
+if [ "$fern" = "keiner" ]; then
+  geaendert="$(git -C "$WT" ls-files '*.html')"
+else
+  geaendert="$(git -C "$WT" diff --name-only "$fern" "$neu" -- '*.html')"
+fi
+
 git -C "$WT" push -q --force origin gh-pages
-echo "   Veroeffentlicht. GitHub Pages aktualisiert in ein bis zwei Minuten."
+echo "   Veroeffentlicht. GitHub Pages baut jetzt."
+
+# IndexNow erst melden, wenn die Seite wirklich online ist. Meldet man
+# vorher, holt Bing sofort ab und bekommt den alten Stand -- und kommt so
+# bald nicht wieder. Gewartet wird auf den Pages-Build zu genau diesem
+# Commit, nicht auf irgendeinen: am 22.10.2026 hing einer fast sechs
+# Minuten in der Warteschlange. Abgefragt wird ueber gh statt ueber die
+# Seite selbst, weil die Firewall im A+W-Netz die Domain sperrt.
+[ -n "$geaendert" ] || { echo "   Keine HTML-Seite geaendert, nichts an IndexNow zu melden."; exit 0; }
+echo "== Warten auf GitHub Pages =="
+status=""
+for _ in $(seq 1 40); do
+  status="$(gh run list -R GoenkCode/divites-webseite -b gh-pages -L 5 \
+    --json headSha,status,conclusion \
+    --jq ".[] | select(.headSha==\"$neu\") | .status + \"/\" + (.conclusion // \"\")" 2>/dev/null | head -1 || true)"
+  case "$status" in
+    completed/success) break ;;
+    completed/*)       echo "   Pages-Build gescheitert ($status). IndexNow nicht gemeldet." >&2; exit 1 ;;
+  esac
+  sleep 15
+done
+if [ "$status" != "completed/success" ]; then
+  echo "   Pages-Build nach zehn Minuten nicht fertig. IndexNow spaeter von Hand: ./indexnow.sh --alle" >&2
+  exit 0
+fi
+echo "   Online."
+
+urls=()
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  [ "$f" = "index.html" ] && urls+=("https://divites-quartett.com/") || urls+=("https://divites-quartett.com/$f")
+done <<< "$geaendert"
+"$HIER/indexnow.sh" "${urls[@]}"
