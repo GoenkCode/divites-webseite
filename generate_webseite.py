@@ -607,6 +607,10 @@ def json_text(s):
     return '"%s"' % aus
 
 
+# Dauer eines Candlelight-Konzerts laut Fever-Konzertseiten.
+CANDLELIGHT_MINUTEN = 60
+
+
 def json_termine(termine, heute):
     """
     Ein Event je Termin, aus derselben Quelle wie die sichtbare Liste.
@@ -635,13 +639,29 @@ def json_termine(termine, heute):
             '    "description": %s'
             % json_text("%s spielt %s. Streichquartett in eigenen Arrangements."
                         % (ENSEMBLE, t["programm"])),
-            '    "organizer": {"@type": "Organization", "name": "Fever"}',
             '    "location": {"@type": "Place", "name": %s, "address": '
             '{"@type": "PostalAddress", %s}}'
             % (json_text(t["ort"]),
                ", ".join('%s: %s' % (json_text(k), json_text(v))
                          for k, v in adresse_zerlegen(t["adresse"]).items())),
         ]
+        # Veranstalter und Dauer haengen am Format. Candlelight-Konzerte
+        # verkauft Fever; erkannt am Fever-Link oder -- solange der Link
+        # noch fehlt -- daran, dass gar kein Ticketlink da ist. Fever nennt
+        # auf seinen Konzertseiten 60 Minuten ohne Pause; das ist die
+        # Grundlage fuer endDate (Google meldete das Feld am 25.10.2026 als
+        # fehlend). Fremde Veranstalter wie Mühlhausen bekommen weder
+        # organizer noch endDate: Beides waere geraten.
+        fever = (not t["ticket"]) or ("feverup.com" in t["ticket"])
+        if fever:
+            felder.append('    "organizer": {"@type": "Organization", "name": "Fever", '
+                          '"url": "https://feverup.com"}')
+            h, m = (int(x) for x in t["uhrzeit"].split(":"))
+            ende = datetime.datetime.combine(t["datum"], datetime.time(h, m)) \
+                + datetime.timedelta(minutes=CANDLELIGHT_MINUTEN)
+            felder.append('    "endDate": "%sT%s:00%s"'
+                          % (ende.date().isoformat(), ende.strftime("%H:%M"),
+                             zeitzone(ende.date(), ende.strftime("%H:%M"))))
         if t["ticket"]:
             # Bei einem abgesagten Konzert waere "InStock" eine falsche
             # Auskunft an Google -- und Google zeigt sie dem Publikum an.
