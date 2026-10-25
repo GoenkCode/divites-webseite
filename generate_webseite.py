@@ -586,7 +586,11 @@ def json_ensemble():
         '  "areaServed": {"@type": "Country", "name": "Deutschland"},\n'
         '  "sameAs": [\n'
         '    "https://www.instagram.com/divites.quartett/",\n'
-        '    "https://www.facebook.com/966775389852634/"\n'
+        '    "https://www.facebook.com/966775389852634/",\n'
+        # Martas Ensembleseite ist die aeltere Quelle zum Quartett und steht
+        # bei der Suche nach "Divites Quartett" vor dieser Seite. sameAs sagt
+        # Google, dass beide dieselbe Gruppe meinen (25.10.2026).
+        '    "https://marta.danilkovich.com/divites-quartett"\n'
         '  ],\n'
         '  "member": [\n%s\n  ]\n'
         '}\n'
