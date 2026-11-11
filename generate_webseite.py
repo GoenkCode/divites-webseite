@@ -717,6 +717,49 @@ def json_ensemble():
             mitglieder))
 
 
+def json_album():
+    """
+    JSON-LD fuer das Album, aus ALBUM gebaut.
+
+    Bewusst ohne "offers": Verkauft wird bei Marta, ein Preis steht nicht auf
+    der Seite, und eine Verfuegbarkeit (PreOrder/InStock) wuerde beim Export
+    einfrieren -- ab dem 11.12. stuende dann eine falsche Angabe im Markup,
+    die niemand sieht.
+    """
+    spuren = []
+    for nr, (titel, dauer) in enumerate(ALBUM["titelliste"], 1):
+        sek = album_sekunden(dauer)
+        spuren.append(
+            '      {"@type": "ListItem", "position": %d, "item": '
+            '{"@type": "MusicRecording", "name": %s, "duration": "PT%dM%dS"}}'
+            % (nr, json_text(titel), sek // 60, sek % 60))
+    return (
+        '<script type="application/ld+json">\n'
+        '{\n'
+        '  "@context": "https://schema.org",\n'
+        '  "@type": "MusicAlbum",\n'
+        '  "name": %s,\n'
+        '  "byArtist": {"@type": "MusicGroup", "name": %s, "url": %s},\n'
+        '  "datePublished": %s,\n'
+        '  "image": %s,\n'
+        '  "url": %s,\n'
+        '  "numTracks": %d,\n'
+        '  "track": {\n'
+        '    "@type": "ItemList",\n'
+        '    "numberOfItems": %d,\n'
+        '    "itemListElement": [\n%s\n    ]\n'
+        '  }\n'
+        '}\n'
+        '</script>' % (
+            json_text(ALBUM["titel"]),
+            json_text(ENSEMBLE), json_text(DOMAIN + "/"),
+            json_text(ALBUM["erschienen"]),
+            json_text("%s/%s" % (DOMAIN, ALBUM["cover"])),
+            json_text("%s/album.html" % DOMAIN),
+            len(ALBUM["titelliste"]), len(ALBUM["titelliste"]),
+            ",\n".join(spuren)))
+
+
 def json_text(s):
     """Minimaler JSON-String-Encoder, damit kein Modul noetig ist."""
     aus = s.replace("\\", "\\\\").replace('"', '\\"')
@@ -1175,6 +1218,8 @@ def main():
                 jsonld = json_ensemble()
             elif name == "termine":
                 jsonld = json_termine(termine, heute)
+            elif name == "album":
+                jsonld = json_album()
             else:
                 jsonld = ""
             io.open(os.path.join(args.ausgabe, ziel), "w", encoding="utf-8").write(
