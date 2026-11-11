@@ -388,6 +388,40 @@ def titelliste_html():
     return "\n".join(zeilen)
 
 
+ZEITFENSTER_TAG = re.compile(r'<[a-z][a-z0-9]*\s[^<>]*\bdata-(?:ab|bis)="[^"]*"[^<>]*>')
+
+
+def zeitfenster(inhalt, heute):
+    """
+    Setzt hidden an Elemente mit data-ab oder data-bis, die am Stichtag
+    nicht gelten. Im Browser rechnet zeitfenster.js dasselbe noch einmal
+    mit dem echten Tag nach; das hier ist der Stand ohne JavaScript.
+
+    data-ab:  sichtbar ab diesem Tag
+    data-bis: unsichtbar ab diesem Tag
+    """
+    def _datum(tag, name):
+        m = re.search(r'\bdata-%s="([^"]*)"' % name, tag)
+        if not m:
+            return None
+        try:
+            return datetime.date(*[int(x) for x in m.group(1).split("-")])
+        except (ValueError, TypeError):
+            raise Abbruch("Unlesbares Datum in data-%s: %s" % (name, tag))
+
+    def _ersetzen(m):
+        tag = m.group(0)
+        ab = _datum(tag, "ab")
+        bis = _datum(tag, "bis")
+        zeigen = (ab is None or heute >= ab) and (bis is None or heute < bis)
+        tag = re.sub(r"\s+hidden(?=[\s>])", "", tag)
+        if not zeigen:
+            tag = tag[:-1] + " hidden>"
+        return tag
+
+    return ZEITFENSTER_TAG.sub(_ersetzen, inhalt)
+
+
 def termine_html(termine, heute, nur_naechste=None):
     """Baut die Terminliste. Orte werden nur verlinkt, wenn ein Link da ist."""
     kommend = [t for t in termine if t["datum"] >= heute]
@@ -976,6 +1010,11 @@ def seite_bauen(vorlage, name, titel, beschreibung, inhalt, braucht_filter,
     if name == "ensemble":
         skripte.append('<script src="karte.js?v=%s" defer></script>'
                        % fingerabdruck(os.path.join(HIER, "src", "karte.js")))
+    # Nach Inhalt, nicht nach Seitenname: Wo ein Datumsfenster steht, muss
+    # das Skript mit, sonst friert der Stand des Exports ein.
+    if "data-ab=" in inhalt or "data-bis=" in inhalt:
+        skripte.append('<script src="zeitfenster.js?v=%s" defer></script>'
+                       % fingerabdruck(os.path.join(HIER, "src", "zeitfenster.js")))
     skript = "\n".join(skripte)
     # Im Suchergebnis steht der Suchtitel, auf der Seite die Ueberschrift.
     # "Kontakt" sagt einem Veranstalter, der googelt, nichts; "Streichquartett
@@ -1124,6 +1163,7 @@ def main():
             inhalt = inhalt.replace("<p>{{TERMINE_KURZ}}</p>", liste_kurz)
             inhalt = inhalt.replace("<p>{{PROGRAMME}}</p>", programme_html(termine))
             inhalt = inhalt.replace("<p>{{TITELLISTE}}</p>", titelliste_html())
+            inhalt = zeitfenster(inhalt, heute)
             ziel = "index.html" if name == "start" else "%s.html" % name
             erwartet.add(ziel)
             if name == "start":
@@ -1155,7 +1195,7 @@ def main():
                     kopiert += 1
 
         for name in ("stil.css", "termine.js", "filter.js", "video.js",
-                     "stimmen.js", "karte.js"):
+                     "stimmen.js", "karte.js", "zeitfenster.js"):
             q = os.path.join(HIER, "src", name)
             if os.path.isfile(q):
                 io.open(os.path.join(args.ausgabe, name), "w", encoding="utf-8").write(
