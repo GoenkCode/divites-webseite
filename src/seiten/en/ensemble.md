@@ -1,31 +1,31 @@
-# Das Ensemble
+# The Ensemble
 
 <figure class="bildband">
-<img class="bildband__bild" src="bilder/quartett_literaturhaus_treppe.jpg" width="1600" height="1242" loading="lazy" alt="Vier Mitglieder des Quartetts, alle in Schwarz, steigen im Gänsemarsch die Marmortreppe des Literaturhauses Frankfurt hinauf, jeweils eine Faust erhoben">
+<img class="bildband__bild" src="bilder/quartett_literaturhaus_treppe.jpg" width="1600" height="1242" loading="lazy" alt="Four members of the quartet, all in black, climbing the marble staircase of the Literaturhaus Frankfurt in single file, each with one fist raised">
 </figure>
 
 <section class="besetzung">
-<h2 class="besetzung__instrument">Violine</h2>
+<h2 class="besetzung__instrument">Violin</h2>
 <ul class="besetzung__personen">
 <li class="mitglied">
 <div class="karte" tabindex="0" role="group" aria-label="Marta Danilkovich">
 <div class="karte__innen">
-<img class="portraet karte__vorn" src="bilder/portraet_marta.jpg" width="380" height="507" alt="Marta Danilkovich, Violinistin, Gründerin und Leiterin des Divites Quartetts" loading="lazy">
+<img class="portraet karte__vorn" src="bilder/portraet_marta.jpg" width="380" height="507" alt="Marta Danilkovich, violinist, founder and director of the Divites Quartett" loading="lazy">
 <div class="karte__hinten">
-<p>Violinistin aus Minsk, seit 2013 in Frankfurt am Main. Studium an der Belarussischen Staatlichen Musikakademie. Als Solistin und Kammermusikerin spielte sie unter anderem in der Weill Recital Hall der Carnegie Hall und im Mozarteum Salzburg. Sie gründete das Divites Quartett und leitet es. Ihre Violine baute M.&nbsp;Deconet um 1750.</p>
-<p class="mitglied__mehr"><a href="https://drive.google.com/file/d/1jjNA6OIDN4h7lkSAZuf8Jxp_3PZL6wZJ/view" rel="noopener">Ausführliche Biografie (PDF)</a></p>
+<p>Violinist from Minsk, based in Frankfurt am Main since 2013. Studied at the Belarusian State Academy of Music. As a soloist and chamber musician she has played at Weill Recital Hall at Carnegie Hall and the Mozarteum Salzburg, among others. She founded the Divites Quartett and directs it. Her violin was made by M.&nbsp;Deconet around 1750.</p>
+<p class="mitglied__mehr"><a href="https://drive.google.com/file/d/1jjNA6OIDN4h7lkSAZuf8Jxp_3PZL6wZJ/view" rel="noopener">Full biography (PDF, German)</a></p>
 </div>
 </div>
 </div>
 <h3>Marta Danilkovich</h3>
-<p class="rolle">Gründerin und Leitung</p>
+<p class="rolle">Founder and director</p>
 </li>
 <li class="mitglied">
 <div class="karte" tabindex="0" role="group" aria-label="Namhyun Kim">
 <div class="karte__innen">
-<img class="portraet karte__vorn" src="bilder/portraet_namhyun.jpg" width="760" height="1013" alt="Namhyun Kim, Violinistin des Divites Quartetts" loading="lazy">
+<img class="portraet karte__vorn" src="bilder/portraet_namhyun.jpg" width="760" height="1013" alt="Namhyun Kim, violinist of the Divites Quartett" loading="lazy">
 <div class="karte__hinten">
-<p>Violinistin aus Südkorea, Jahrgang 1994. Konzertexamen an der Hochschule für Musik und Darstellende Kunst Frankfurt. Preisträgerin des Lipizer-Violinwettbewerbs, der Asian International Competition und des Pirastro-Pirazzi-Wettbewerbs. In Südkorea spielte sie Soundtracks für K-Pop, Serien und Filme ein.</p>
+<p>Violinist from South Korea, born in 1994. Concert diploma from the Frankfurt University of Music and Performing Arts. Prizewinner at the Lipizer Violin Competition, the Asian International Competition and the Pirastro Pirazzi Competition. In South Korea she recorded soundtracks for K-pop, TV series and films.</p>
 </div>
 </div>
 </div>
@@ -34,9 +34,9 @@
 <li class="mitglied">
 <div class="karte" tabindex="0" role="group" aria-label="Anna Rothe">
 <div class="karte__innen">
-<img class="portraet karte__vorn" src="bilder/portraet_anna.jpg" width="760" height="1013" alt="Anna Rothe, Violinistin des Divites Quartetts" loading="lazy">
+<img class="portraet karte__vorn" src="bilder/portraet_anna.jpg" width="760" height="1013" alt="Anna Rothe, violinist of the Divites Quartett" loading="lazy">
 <div class="karte__hinten">
-<p>Violinistin. Mit zehn Jahren bekam sie den ersten Unterricht, mit elf verließ sie ihre Heimat, um Musikerin zu werden. Über Weimar kam sie nach Frankfurt. Sie spielt im Orchester, in Kammerensembles und in Jazzbands und greift zu jedem Instrument, das ihr in die Hände fällt.</p>
+<p>Violinist. She had her first lesson at ten and left home at eleven to become a musician. She came to Frankfurt by way of Weimar. She plays in orchestras, chamber ensembles and jazz bands, and picks up any instrument that comes within reach.</p>
 </div>
 </div>
 </div>
@@ -45,9 +45,9 @@
 <li class="mitglied">
 <div class="karte" tabindex="0" role="group" aria-label="Irina Borissova">
 <div class="karte__innen">
-<img class="portraet karte__vorn" src="bilder/portraet_irina.jpg" width="760" height="1013" alt="Irina Borissova, Violinistin des Divites Quartetts, im Profil beim Spielen" loading="lazy">
+<img class="portraet karte__vorn" src="bilder/portraet_irina.jpg" width="760" height="1013" alt="Irina Borissova, violinist of the Divites Quartett, playing, seen in profile" loading="lazy">
 <div class="karte__hinten">
-<p>Violinistin aus Bulgarien. Solodebüt mit neun Jahren. Erste Preise bei Mozart for Young Musicians, beim Koczian- und beim Dobrin-Petkov-Wettbewerb. Konzerte in Europa und den USA, ausgezeichnete CD-Einspielungen, unter anderem mit dem Blue Ribbon Award. Seit 2013 lehrt sie an der Johannes Gutenberg-Universität Mainz. Ihre Violine von Alessandro Mezzadri (1720) ist eine Leihgabe von Guarneri Hall NFP und Darnton &amp; Hersh Fine Violins, Chicago.</p>
+<p>Violinist from Bulgaria. Solo debut at nine. First prizes at Mozart for Young Musicians and at the Koczian and Dobrin Petkov competitions. Concerts in Europe and the USA, award-winning CD recordings, including a Blue Ribbon Award. She has taught at Johannes Gutenberg University Mainz since 2013. Her Alessandro Mezzadri violin (1720) is on loan from Guarneri Hall NFP and Darnton &amp; Hersh Fine Violins, Chicago.</p>
 </div>
 </div>
 </div>
@@ -61,9 +61,9 @@
 <li class="mitglied">
 <div class="karte" tabindex="0" role="group" aria-label="Eunseon Oh">
 <div class="karte__innen">
-<img class="portraet karte__vorn" src="bilder/portraet_eunseon.jpg" width="760" height="1013" alt="Eunseon Oh, Bratschistin des Divites Quartetts" loading="lazy">
+<img class="portraet karte__vorn" src="bilder/portraet_eunseon.jpg" width="760" height="1013" alt="Eunseon Oh, violist of the Divites Quartett" loading="lazy">
 <div class="karte__hinten">
-<p>Bratschistin aus Südkorea. Orchester- und Kammermusikerfahrung sammelte sie am Theater Baden-Baden, im Festspielhaus Baden-Baden und am Theater Osnabrück. In Frankfurt unterrichtet sie Violine und Viola.</p>
+<p>Violist from South Korea. She gained orchestral and chamber music experience at Theater Baden-Baden, the Festspielhaus Baden-Baden and Theater Osnabrück. In Frankfurt she teaches both violin and viola.</p>
 </div>
 </div>
 </div>
@@ -72,9 +72,9 @@
 <li class="mitglied">
 <div class="karte" tabindex="0" role="group" aria-label="Karolina Rybka">
 <div class="karte__innen">
-<img class="portraet karte__vorn" src="bilder/portraet_carolina.jpg" width="760" height="1013" alt="Karolina Rybka, Bratschistin des Divites Quartetts" loading="lazy">
+<img class="portraet karte__vorn" src="bilder/portraet_carolina.jpg" width="760" height="1013" alt="Karolina Rybka, violist of the Divites Quartett" loading="lazy">
 <div class="karte__hinten">
-<p>Bratschistin aus Krakau, aufgewachsen in einer Musikerfamilie. Studium in Krakau, Łódź und Aachen, heute zu Hause in Gießen. Mit der Bratsche reiste sie nach China, Brasilien, Indien, Israel, Mexiko, in die USA und in viele weitere Länder.</p>
+<p>Violist from Kraków, raised in a family of musicians. Studied in Kraków, Łódź and Aachen, now at home in Gießen. Her viola has taken her to China, Brazil, India, Israel, Mexico, the USA and many other countries.</p>
 </div>
 </div>
 </div>
@@ -83,14 +83,14 @@
 </ul>
 </section>
 <section class="besetzung">
-<h2 class="besetzung__instrument">Violoncello</h2>
+<h2 class="besetzung__instrument">Cello</h2>
 <ul class="besetzung__personen">
 <li class="mitglied">
 <div class="karte" tabindex="0" role="group" aria-label="Victor aus Butzbach">
 <div class="karte__innen">
-<img class="portraet karte__vorn" src="bilder/portraet_victor.jpg" width="900" height="1200" alt="Victor aus Butzbach, Cellist des Divites Quartetts" loading="lazy">
+<img class="portraet karte__vorn" src="bilder/portraet_victor.jpg" width="900" height="1200" alt="Victor aus Butzbach, cellist of the Divites Quartett" loading="lazy">
 <div class="karte__hinten">
-<p>Cellist, Komponist und Arrangeur. ECHO Klassik 2011. Studium in Karlsruhe und Luzern, mehr als fünfzig eigene Werke. Über hundert Konzerte im Jahr in Europa, den USA und Asien, in der Elbphilharmonie, im Barbican Centre London und überall sonst auch.</p>
+<p>Cellist, composer and arranger. ECHO Klassik 2011. Studied in Karlsruhe and Lucerne, more than fifty works of his own. Over a hundred concerts a year in Europe, the USA and Asia, at the Elbphilharmonie, the Barbican Centre in London and everywhere in between.</p>
 </div>
 </div>
 </div>
@@ -99,9 +99,9 @@
 <li class="mitglied">
 <div class="karte" tabindex="0" role="group" aria-label="Attila Hündöl">
 <div class="karte__innen">
-<img class="portraet karte__vorn" src="bilder/portraet_attila.jpg" width="760" height="1013" alt="Attila Hündöl, Cellist des Divites Quartetts" loading="lazy">
+<img class="portraet karte__vorn" src="bilder/portraet_attila.jpg" width="760" height="1013" alt="Attila Hündöl, cellist of the Divites Quartett" loading="lazy">
 <div class="karte__hinten">
-<p>Cellist aus Freiburg im Breisgau. Studium an der Musikhochschule Freiburg bei Adriana Contino. Seit 1999 im Philharmonischen Orchester Gießen, seit 2014 dort Solocellist. Konzertreisen nach Frankreich, Mexiko, China, Russland und Brasilien. Seit 2022 im Festspielorchester Bayreuth.</p>
+<p>Cellist from Freiburg im Breisgau. Studied with Adriana Contino at the Freiburg University of Music. A member of the Philharmonic Orchestra Gießen since 1999 and its principal cellist since 2014. Concert tours to France, Mexico, China, Russia and Brazil. Since 2022 a member of the Bayreuth Festival Orchestra.</p>
 </div>
 </div>
 </div>
@@ -110,9 +110,9 @@
 <li class="mitglied">
 <div class="karte" tabindex="0" role="group" aria-label="Larissa Nagel">
 <div class="karte__innen">
-<img class="portraet karte__vorn" src="bilder/portraet_larissa.jpg" width="683" height="911" alt="Larissa Nagel, Cellistin des Divites Quartetts" loading="lazy">
+<img class="portraet karte__vorn" src="bilder/portraet_larissa.jpg" width="683" height="911" alt="Larissa Nagel, cellist of the Divites Quartett" loading="lazy">
 <div class="karte__hinten">
-<p>Cellistin. Sie spielt solistisch und in Ensembles jeder Größe und entwickelt neue Konzertformate, die Sparten verbinden. Ihr Repertoire reicht vom Barock über den Jazz bis zur zeitgenössischen Musik.</p>
+<p>Cellist. She performs as a soloist and in ensembles of every size, and develops new concert formats that bring art forms together. Her repertoire runs from the Baroque through jazz to contemporary music.</p>
 </div>
 </div>
 </div>
