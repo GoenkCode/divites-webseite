@@ -129,6 +129,12 @@ echo "   Online."
 urls=()
 while IFS= read -r f; do
   [ -n "$f" ] || continue
-  [ "$f" = "index.html" ] && urls+=("https://divites-quartett.com/") || urls+=("https://divites-quartett.com/$f")
+  # Startseiten ohne index.html, wie in canonical und Sitemap. Seit der
+  # englischen Fassung (11.11.2026) gibt es zwei davon.
+  case "$f" in
+    index.html)    urls+=("https://divites-quartett.com/") ;;
+    en/index.html) urls+=("https://divites-quartett.com/en/") ;;
+    *)             urls+=("https://divites-quartett.com/$f") ;;
+  esac
 done <<< "$geaendert"
 "$HIER/indexnow.sh" "${urls[@]}"

@@ -141,6 +141,130 @@ ALBUM = {
     ],
 }
 
+# Englische Fassung (seit 11.11.2026). Je deutscher Seite der englische
+# Ausgabename und die Texte fuer Menue, Titel und Suchergebnis. Die Quelle
+# liegt unter src/seiten/en/ mit dem deutschen Dateinamen; ausgegeben wird
+# nach build/en/ unter dem englischen. Englische Namen, weil die Adresse im
+# Suchergebnis und in jedem geteilten Link steht -- /en/musik.html saehe nach
+# halber Uebersetzung aus.
+SEITEN_EN = {
+    # Quellname: (Ausgabename, Menuetitel, Seitentitel, Beschreibung, Suchtitel)
+    "start":       ("index",        "Home",         ENSEMBLE,
+                    "String quartet from Frankfurt, founded in 2020. Classical, "
+                    "film music and rock in our own arrangements, without amplification.",
+                    "%s – String Quartet Frankfurt" % ENSEMBLE),
+    "termine":     ("concerts",     "Concerts",     "Concerts",
+                    "Upcoming Candlelight concerts by the Divites Quartett in "
+                    "Frankfurt, Wiesbaden and other cities, with date, programme "
+                    "and ticket link.",
+                    "Concert dates"),
+    "ensemble":    ("ensemble",     "Ensemble",     "The Ensemble",
+                    "The musicians of the Divites Quartett from Frankfurt: violin, "
+                    "viola and cello, with portraits and short biographies.",
+                    "The Ensemble"),
+    "musik":       ("music",        "Music",        "Music",
+                    "Videos of the Divites Quartett: Vivaldi, Queen, AC/DC and "
+                    "Coldplay arranged for string quartet.",
+                    "Videos and repertoire"),
+    "album":       ("album",        "Album",        "Best of",
+                    "Best of, the first album by the Divites Quartett: 17 "
+                    "arrangements from the concert programme, from Coldplay to "
+                    "Metallica. On USB card and digital.",
+                    "Album Best of"),
+    "kontakt":     ("contact",      "Contact",      "Contact",
+                    "Book a string quartet for concerts and events. Enquiries to "
+                    "the Divites Quartett.",
+                    "Book a string quartet"),
+    "impressum":   ("legal-notice", "Legal notice", "Legal notice",
+                    "Legal notice and provider identification.", ""),
+    "datenschutz": ("privacy",      "Privacy",      "Privacy policy",
+                    "Privacy policy.", ""),
+}
+SPRACHEN = ("de", "en")
+
+# Feste Texte der Vorlage und des Umschalters, je Sprache.
+TEXTE = {
+    "de": {
+        "sprung": "Zum Inhalt springen",
+        "bio": "Biografie Marta Danilkovich",
+        "nav_label": "Hauptnavigation",
+        "umschalter": ("EN", "en", "EN – English version"),
+        "locale": "de_DE",
+    },
+    "en": {
+        "sprung": "Skip to content",
+        # Eine englische Fassung der Biografie gibt es noch nicht (11.11.2026).
+        "bio": "Biography Marta Danilkovich (German)",
+        "nav_label": "Main navigation",
+        "umschalter": ("DE", "de", "DE – Deutsche Fassung"),
+        "locale": "en_GB",
+    },
+}
+
+
+def seiten_daten(sprache):
+    """Liste (Quellname, Ausgabename, Menuetitel, Seitentitel, Beschreibung, Suchtitel)."""
+    aus = []
+    for name, nav, titel, beschr, such in SEITEN:
+        if sprache == "de":
+            aus.append((name, "index" if name == "start" else name, nav, titel, beschr, such))
+        else:
+            if name not in SEITEN_EN:
+                raise Abbruch("Keine englische Zuordnung fuer Seite %r in SEITEN_EN." % name)
+            e = SEITEN_EN[name]
+            aus.append((name,) + e)
+    return aus
+
+
+def ausgabename(name, sprache):
+    if sprache == "de":
+        return "index" if name == "start" else name
+    return SEITEN_EN[name][0]
+
+
+def seiten_url(name, sprache):
+    """Absolute Adresse; Startseiten ohne index.html."""
+    a = ausgabename(name, sprache)
+    pfad = "" if a == "index" else "%s.html" % a
+    return "%s/%s%s" % (DOMAIN, "en/" if sprache == "en" else "", pfad)
+
+
+def verweis(name, von, nach):
+    """Relativer Verweis von einer Seite der Sprache `von` auf `name` in `nach`."""
+    datei = "%s.html" % ausgabename(name, nach)
+    if von == nach:
+        return datei
+    return ("en/" + datei) if nach == "en" else ("../" + datei)
+
+
+def pfade_unterordner(seite):
+    """
+    Setzt relative Verweise einer Seite unter /en/ eine Ebene hoeher.
+
+    Ein <base href> ginge einfacher, ist aber durch die CSP gesperrt
+    (base-uri 'none'), und das mit Absicht. Also wird umgeschrieben: alles
+    Relative bekommt ../ vorangestellt -- Bilder, Stylesheet, Icons, Skripte,
+    die Videovorschauen im style-Attribut. Ausgenommen sind absolute Adressen,
+    Sprungmarken, was schon mit ../ beginnt, und die englischen Seiten selbst,
+    die neben dieser Seite liegen.
+    """
+    eigene = {"%s.html" % e[0] for e in SEITEN_EN.values()}
+
+    def _neu(wert):
+        if re.match(r"^(?:[a-z][a-z0-9+.-]*:|#|/|\.\./)", wert) or not wert:
+            return wert
+        datei = re.split(r"[?#]", wert, 1)[0]
+        if datei in eigene:
+            return wert
+        return "../" + wert
+
+    seite = re.sub(r'\b(src|href)="([^"]*)"',
+                   lambda m: '%s="%s"' % (m.group(1), _neu(m.group(2))), seite)
+    seite = re.sub(r"url\(([^)'\"]+)\)",
+                   lambda m: "url(%s)" % _neu(m.group(1)), seite)
+    return seite
+
+
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni",
           "Juli", "August", "September", "Oktober", "November", "Dezember"]
 WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag",
@@ -837,10 +961,10 @@ def json_termine(termine, heute):
 def sitemap(heute):
     zeilen = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for name, _, _, _, _ in SEITEN:
-        ziel = "" if name == "start" else "%s.html" % name
-        zeilen.append("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>"
-                      % (DOMAIN, ziel, heute.isoformat()))
+    for sprache in SPRACHEN:
+        for name, _, _, _, _ in SEITEN:
+            zeilen.append("  <url><loc>%s</loc><lastmod>%s</lastmod></url>"
+                          % (seiten_url(name, sprache), heute.isoformat()))
     zeilen.append("</urlset>")
     return "\n".join(zeilen) + "\n"
 
@@ -919,12 +1043,12 @@ def fingerabdruck(pfad):
         return hashlib.sha1(f.read()).hexdigest()[:8]
 
 
-def navigation(aktuell):
-    teile = ['<nav class="nav" aria-label="Hauptnavigation"><ul>']
-    for name, titel, _, _, _ in SEITEN:
+def navigation(aktuell, sprache="de"):
+    teile = ['<nav class="nav" aria-label="%s"><ul>' % TEXTE[sprache]["nav_label"]]
+    for name, _, titel, _, _, _ in seiten_daten(sprache):
         if name in ("impressum", "datenschutz"):
             continue
-        ziel = "index.html" if name == "start" else "%s.html" % name
+        ziel = verweis(name, sprache, sprache)
         if name == aktuell:
             teile.append('<li><a href="%s" aria-current="page">%s</a></li>' % (ziel, titel))
         else:
@@ -974,7 +1098,7 @@ def sicherheits_kopf():
             % "; ".join(regeln))
 
 
-def social_kopf(titel, beschreibung, url):
+def social_kopf(titel, beschreibung, url, sprache="de"):
     """
     Open Graph und Twitter Cards. Beides zusammen, weil die Dienste sich
     nicht einig sind: WhatsApp, Facebook, LinkedIn und Signal lesen og:*,
@@ -985,7 +1109,9 @@ def social_kopf(titel, beschreibung, url):
     m = [
         ('meta', 'property', 'og:type', 'website'),
         ('meta', 'property', 'og:site_name', ENSEMBLE),
-        ('meta', 'property', 'og:locale', 'de_DE'),
+        ('meta', 'property', 'og:locale', TEXTE[sprache]["locale"]),
+        ('meta', 'property', 'og:locale:alternate',
+         TEXTE["en" if sprache == "de" else "de"]["locale"]),
         ('meta', 'property', 'og:title', titel),
         ('meta', 'property', 'og:description', beschreibung),
         ('meta', 'property', 'og:url', url),
@@ -1034,8 +1160,7 @@ def og_bild_bauen(bilderordner):
 
 
 def seite_bauen(vorlage, name, titel, beschreibung, inhalt, braucht_filter,
-                jsonld="", suchtitel=""):
-    ziel = "index.html" if name == "start" else "%s.html" % name
+                jsonld="", suchtitel="", sprache="de"):
     kopf = ""
     if not VEROEFFENTLICHEN:
         kopf = '<meta name="robots" content="noindex, nofollow">'
@@ -1070,23 +1195,47 @@ def seite_bauen(vorlage, name, titel, beschreibung, inhalt, braucht_filter,
     basis = suchtitel or titel
     voller_titel = basis if name == "start" else "%s – %s" % (basis, ENSEMBLE)
     css_v = fingerabdruck(os.path.join(HIER, "src", "stil.css"))
-    seiten_url = "%s/%s" % (DOMAIN, "" if name == "start" else ziel)
-    social = social_kopf(voller_titel, beschreibung, seiten_url)
+    url = seiten_url(name, sprache)
+    social = social_kopf(voller_titel, beschreibung, url, sprache)
     sicherheit = sicherheits_kopf()
-    return vorlage \
+    # Beide Fassungen verweisen aufeinander; x-default ist die deutsche.
+    alternate = "\n".join(
+        '<link rel="alternate" hreflang="%s" href="%s">' % (h, seiten_url(name, s))
+        for h, s in (("de", "de"), ("en", "en"), ("x-default", "de")))
+    text, ziel_lang, label = TEXTE[sprache]["umschalter"]
+    andere = "en" if sprache == "de" else "de"
+    umschalter = ('<a class="sprache" href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a>'
+                  % (verweis(name, sprache, andere), ziel_lang, ziel_lang,
+                     html.escape(label), text))
+    menue = {n: nav for n, _, nav, _, _, _ in seiten_daten(sprache)}
+    fuss = "\n".join([
+        '      <li><a href="https://drive.google.com/file/d/1jjNA6OIDN4h7lkSAZuf8Jxp_3PZL6wZJ/view" rel="noopener">%s</a></li>'
+        % TEXTE[sprache]["bio"],
+        '      <li><a href="%s">%s</a></li>' % (verweis("impressum", sprache, sprache), menue["impressum"]),
+        '      <li><a href="%s">%s</a></li>' % (verweis("datenschutz", sprache, sprache), menue["datenschutz"]),
+    ])
+    seite = vorlage \
         .replace("stil.css\"", "stil.css?v=%s\"" % css_v) \
         .replace("{{TITEL}}", html.escape(voller_titel)) \
         .replace("{{BESCHREIBUNG}}", html.escape(beschreibung)) \
         .replace("{{ROBOTS}}", kopf) \
-        .replace("{{CANONICAL}}", seiten_url) \
+        .replace("{{LANG}}", sprache) \
+        .replace("{{SPRUNG}}", TEXTE[sprache]["sprung"]) \
+        .replace("{{ALTERNATE}}", alternate) \
+        .replace("{{UMSCHALTER}}", umschalter) \
+        .replace("{{FUSS}}", fuss) \
+        .replace("{{CANONICAL}}", url) \
         .replace("{{SOCIAL}}", social) \
         .replace("{{SICHERHEIT}}", sicherheit) \
         .replace("{{SEITE}}", "seite--%s" % name) \
-        .replace("{{NAV}}", navigation(name)) \
+        .replace("{{NAV}}", navigation(name, sprache)) \
         .replace("{{INHALT}}", inhalt) \
         .replace("{{JAHR}}", str(datetime.date.today().year)) \
         .replace("{{SKRIPT}}", skript) \
         .replace("{{JSONLD}}", jsonld)
+    if sprache == "en":
+        seite = pfade_unterordner(seite)
+    return seite
 
 
 def bilder_kopieren(quelle, ziel, maxbreite=2000):
@@ -1194,12 +1343,17 @@ def main():
         erwartet = {"bilder", "sitemap.xml", "robots.txt"}
 
         gebaut = 0
-        for name, _, titel, beschreibung, suchtitel in SEITEN:
-            quelle = os.path.join(HIER, "src", "seiten", "%s.md" % name)
+        erwartet_en = set()
+        os.makedirs(os.path.join(args.ausgabe, "en"), exist_ok=True)
+        erwartet.add("en")
+        for sprache in SPRACHEN:
+          for name, ausgabe, _, titel, beschreibung, suchtitel in seiten_daten(sprache):
+            quelle = os.path.join(HIER, "src", "seiten", *(["en"] if sprache == "en" else []),
+                                  "%s.md" % name)
             if not os.path.isfile(quelle):
                 raise Abbruch("Seiteninhalt fehlt: %s" % quelle)
             roh = io.open(quelle, encoding="utf-8").read()
-            inhalt = markdown_zu_html(roh, "%s.md" % name)
+            inhalt = markdown_zu_html(roh, ("en/%s.md" if sprache == "en" else "%s.md") % name)
             # Bildverweise mit Fingerabdruck versehen, damit ein ersetztes
             # Bild im Browser auch wirklich neu geladen wird.
             def _bild_v(m):
@@ -1212,8 +1366,12 @@ def main():
             inhalt = inhalt.replace("<p>{{PROGRAMME}}</p>", programme_html(termine))
             inhalt = inhalt.replace("<p>{{TITELLISTE}}</p>", titelliste_html())
             inhalt = zeitfenster(inhalt, heute)
-            ziel = "index.html" if name == "start" else "%s.html" % name
-            erwartet.add(ziel)
+            ziel = "%s.html" % ausgabe
+            if sprache == "en":
+                erwartet_en.add(ziel)
+                ziel = os.path.join("en", ziel)
+            else:
+                erwartet.add(ziel)
             if name == "start":
                 jsonld = json_ensemble()
             elif name == "termine":
@@ -1225,7 +1383,7 @@ def main():
             io.open(os.path.join(args.ausgabe, ziel), "w", encoding="utf-8").write(
                 seite_bauen(vorlage, name, titel, beschreibung, inhalt,
                             braucht_filter=("{{TERMINE}}" in roh), jsonld=jsonld,
-                            suchtitel=suchtitel))
+                            suchtitel=suchtitel, sprache=sprache))
             gebaut += 1
 
         # statische Dateien unveraendert uebernehmen
@@ -1271,6 +1429,14 @@ def main():
                 continue
             pfad = os.path.join(args.ausgabe, f)
             if os.path.isfile(pfad):
+                os.remove(pfad)
+                entfernt += 1
+
+        # Dasselbe im englischen Unterordner.
+        en_ordner = os.path.join(args.ausgabe, "en")
+        for f in sorted(os.listdir(en_ordner)):
+            pfad = os.path.join(en_ordner, f)
+            if f not in erwartet_en and not f.startswith(".") and os.path.isfile(pfad):
                 os.remove(pfad)
                 entfernt += 1
 

@@ -1,0 +1,28 @@
+# Impressum
+
+Angaben nach § 5 DDG.
+
+**Verantwortlich für den Inhalt:** Marta Danilkovich
+
+**Anschrift:** Europa-Allee 81  
+60486 Frankfurt am Main
+
+**E-Mail:** info@danilkovich.com
+
+**Telefon:** +49 176 31755150
+
+**Verantwortlich nach § 18 Abs. 2 MStV:** Marta Danilkovich, Anschrift wie oben
+
+## Bildnachweise
+
+Sämtliche Fotos auf dieser Seite sind eigene Aufnahmen des Divites Quartetts, mit Ausnahme der folgenden:
+
+Porträt Larissa Nagel: Philippe Stier
+
+Porträt Marta Danilkovich: Hans Lechner Photography
+
+Porträt Karolina Rybka: Nils Heck
+
+## Haftung für Links
+
+Diese Seite verweist auf Ticketseiten des Veranstalters und auf den Shop von Marta Danilkovich. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.
