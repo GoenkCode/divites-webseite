@@ -802,7 +802,7 @@ def markdown_zu_html(text, quelle):
 # Seitenbau
 # ---------------------------------------------------------------------------
 
-def json_ensemble():
+def json_ensemble(sprache="de"):
     """
     JSON-LD fuer das Ensemble. Nur belegte Angaben.
 
@@ -864,15 +864,19 @@ def json_ensemble():
         '}\n'
         '</script>' % (
             json_text(ENSEMBLE),
-            json_text("Streichquartett aus Frankfurt am Main, gegründet 2020 von "
+            json_text("String quartet from Frankfurt am Main, founded in 2020 by "
+                      "Marta Danilkovich. Classical, film music, rock and pop in "
+                      "original arrangements, played without amplification."
+                      if sprache == "en" else
+                      "Streichquartett aus Frankfurt am Main, gegründet 2020 von "
                       "Marta Danilkovich. Klassik, Filmmusik, Rock und Pop in "
                       "eigenen Arrangements, gespielt ohne Verstärker."),
-            json_text(DOMAIN),
+            json_text(DOMAIN + ("/en/" if sprache == "en" else "")),
             json_text("%s/bilder/%s" % (DOMAIN, OG_DATEI)),
             mitglieder))
 
 
-def json_album():
+def json_album(sprache="de"):
     """
     JSON-LD fuer das Album, aus ALBUM gebaut.
 
@@ -910,7 +914,7 @@ def json_album():
             json_text(ENSEMBLE), json_text(DOMAIN + "/"),
             json_text(ALBUM["erschienen"]),
             json_text("%s/%s" % (DOMAIN, ALBUM["cover"])),
-            json_text("%s/album.html" % DOMAIN),
+            json_text(seiten_url("album", sprache)),
             len(ALBUM["titelliste"]), len(ALBUM["titelliste"]),
             ",\n".join(spuren)))
 
@@ -1409,11 +1413,14 @@ def main():
             else:
                 erwartet.add(ziel)
             if name == "start":
-                jsonld = json_ensemble()
-            elif name == "termine":
+                jsonld = json_ensemble(sprache)
+            elif name == "termine" and sprache == "de":
+                # Konzerte nur auf der deutschen Termineseite (11.11.2026):
+                # sonst stuende jedes Konzert zweimal in Googles
+                # Veranstaltungsergebnissen.
                 jsonld = json_termine(termine, heute)
             elif name == "album":
-                jsonld = json_album()
+                jsonld = json_album(sprache)
             else:
                 jsonld = ""
             io.open(os.path.join(args.ausgabe, ziel), "w", encoding="utf-8").write(
