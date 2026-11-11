@@ -1,47 +1,49 @@
-# Datenschutz
+# Privacy policy
 
-Diese Seite ist bewusst sparsam gebaut. Sie lädt keine Schriften, keine Karten und keine Skripte von fremden Servern, setzt keine Cookies und verwendet keine Analysewerkzeuge.
+This is a translation. The German version is legally binding: [Datenschutz](../datenschutz.html).
 
-## Verantwortlich
+This site is deliberately built to be frugal. It loads no fonts, maps or scripts from third-party servers, sets no cookies and uses no analytics tools.
 
-Verantwortlich im Sinne von Art. 4 Nr. 7 DSGVO ist Marta Danilkovich. Anschrift und Kontaktdaten stehen im [Impressum](impressum.html).
+## Controller
 
-## Was beim Aufruf passiert
+The controller within the meaning of Art. 4(7) GDPR is Marta Danilkovich. Address and contact details are given in the [legal notice](legal-notice.html).
 
-Die Seite wird über GitHub Pages ausgeliefert, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Abruf überträgt Ihr Browser technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Datei und übermittelte Kopfzeilen. Ohne diese Daten lässt sich eine Seite nicht ausliefern.
+## What happens when you visit
 
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse besteht darin, die Seite überhaupt bereitstellen und gegen Angriffe schützen zu können.
+The site is delivered via GitHub Pages, a service of GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When a page is requested, your browser transmits technically necessary data such as your IP address, the time, the file requested and the headers sent. Without this data, no page can be delivered.
 
-Die Verarbeitung findet auf Servern von GitHub statt, auch in den Vereinigten Staaten. Die Europäische Kommission hat am 10. Juli 2023 festgestellt, dass Unternehmen, die nach dem EU-US Data Privacy Framework zertifiziert sind, ein angemessenes Schutzniveau bieten. GitHub ist dort zertifiziert.
+The legal basis is Art. 6(1)(f) GDPR. The legitimate interest lies in being able to provide the site at all and to protect it against attacks.
 
-Zugriffsdaten werden von GitHub als Serverprotokoll gespeichert. Auf Dauer und Umfang dieser Speicherung haben wir keinen Einfluss; eigene Protokolle führen wir nicht. Auskunft dazu gibt die [Datenschutzerklärung von GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+Processing takes place on GitHub servers, including in the United States. On 10 July 2023 the European Commission found that companies certified under the EU-US Data Privacy Framework offer an adequate level of protection. GitHub is certified under it.
 
-## Ortsfilter
+GitHub stores access data in server logs. We have no influence on how long or how much is stored; we keep no logs of our own. Details are in [GitHub’s privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
-Der Filter auf der Terminseite läuft vollständig in Ihrem Browser. Es werden keine Daten übertragen und nichts gespeichert, weder als Cookie noch sonst auf Ihrem Gerät.
+## City filter
 
-## Anfragen
+The filter on the concerts page runs entirely in your browser. No data is transmitted and nothing is stored, neither as a cookie nor anywhere else on your device.
 
-Diese Seite hat kein Kontaktformular. Sie erreichen uns per E-Mail an die Adresse auf der Kontaktseite; es gibt keinen Server, der Eingaben entgegennimmt, und keinen Dienstleister, der sie verarbeitet.
+## Enquiries
 
-Ihre E-Mail verarbeiten wir zur Beantwortung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um die Anbahnung eines Vertrags geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir löschen Anfragen, sobald sie erledigt sind und keine gesetzliche Aufbewahrungspflicht entgegensteht.
+This site has no contact form. You can reach us by email at the address on the contact page; there is no server that receives input and no service provider that processes it.
+
+We process your email in order to answer your enquiry. The legal basis is Art. 6(1)(b) GDPR where it concerns steps prior to entering into a contract, otherwise Art. 6(1)(f) GDPR. We delete enquiries once they have been dealt with, unless a statutory retention obligation applies.
 
 ## Videos
 
-Auf der Seite Musik sind Konzertmitschnitte von YouTube verfügbar, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
+The Music page offers concert videos from YouTube, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.
 
-**Solange Sie kein Video anklicken, wird keine Verbindung zu Google hergestellt.** Es wird auch kein Vorschaubild geladen. Die Flächen auf der Seite sind reine Gestaltung ohne Inhalte von Google.
+**As long as you do not click on a video, no connection to Google is made.** No preview image is loaded either. The areas on the page are pure design with no content from Google.
 
-Erst wenn Sie ein Video starten, baut Ihr Browser eine Verbindung zu YouTube auf. Dabei wird Ihre IP-Adresse an Google übertragen, Google kann Informationen auf Ihrem Gerät speichern und weitere Daten erheben. Wenn Sie währenddessen bei Google angemeldet sind, lässt sich der Abruf Ihrem Konto zuordnen.
+Only when you start a video does your browser connect to YouTube. Your IP address is then transmitted to Google, and Google may store information on your device and collect further data. If you are logged in to Google at the time, the request can be linked to your account.
 
-Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie mit dem Klick auf ein Video erteilen. Sie können sie jederzeit widerrufen, indem Sie die Seite neu laden und kein Video mehr starten. Die Rechtmäßigkeit der Verarbeitung bis zum Widerruf bleibt davon unberührt.
+The legal basis is your consent under Art. 6(1)(a) GDPR, which you give by clicking on a video. You can withdraw it at any time by reloading the page and not starting another video. This does not affect the lawfulness of processing carried out before withdrawal.
 
-Sie können jedes Video auch direkt bei YouTube ansehen. Unter jeder Fläche steht dafür ein Link.
+You can also watch every video directly on YouTube. There is a link below each area for this purpose.
 
-## Ihre Rechte
+## Your rights
 
-Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen, die auf ein berechtigtes Interesse gestützt sind (Art. 21 DSGVO).
+You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on a legitimate interest (Art. 21 GDPR).
 
-Wenden Sie sich dafür an die im [Impressum](impressum.html) genannte Adresse.
+To exercise them, contact the address given in the [legal notice](legal-notice.html).
 
-Außerdem können Sie sich bei einer Aufsichtsbehörde beschweren. Zuständig ist Der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 3163, 65021 Wiesbaden.
+You also have the right to lodge a complaint with a supervisory authority. The competent authority is the Hessian Commissioner for Data Protection and Freedom of Information (Der Hessische Beauftragte für Datenschutz und Informationsfreiheit), PO Box 3163, 65021 Wiesbaden, Germany.

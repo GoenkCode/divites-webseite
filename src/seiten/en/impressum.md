@@ -1,28 +1,31 @@
-# Impressum
+# Legal notice
 
-Angaben nach § 5 DDG.
+This is a translation. The German version is legally binding: [Impressum](../impressum.html).
 
-**Verantwortlich für den Inhalt:** Marta Danilkovich
+Information pursuant to Section 5 DDG (German Digital Services Act).
 
-**Anschrift:** Europa-Allee 81  
-60486 Frankfurt am Main
+**Responsible for the content:** Marta Danilkovich
 
-**E-Mail:** info@danilkovich.com
+**Address:** Europa-Allee 81  
+60486 Frankfurt am Main  
+Germany
 
-**Telefon:** +49 176 31755150
+**Email:** info@danilkovich.com
 
-**Verantwortlich nach § 18 Abs. 2 MStV:** Marta Danilkovich, Anschrift wie oben
+**Telephone:** +49 176 31755150
 
-## Bildnachweise
+**Responsible under Section 18(2) MStV:** Marta Danilkovich, address as above
 
-Sämtliche Fotos auf dieser Seite sind eigene Aufnahmen des Divites Quartetts, mit Ausnahme der folgenden:
+## Image credits
 
-Porträt Larissa Nagel: Philippe Stier
+All photos on this site were taken by the Divites Quartett, with the following exceptions:
 
-Porträt Marta Danilkovich: Hans Lechner Photography
+Portrait Larissa Nagel: Philippe Stier
 
-Porträt Karolina Rybka: Nils Heck
+Portrait Marta Danilkovich: Hans Lechner Photography
 
-## Haftung für Links
+Portrait Karolina Rybka: Nils Heck
 
-Diese Seite verweist auf Ticketseiten des Veranstalters und auf den Shop von Marta Danilkovich. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.
+## Liability for links
+
+This site links to the ticket pages of the promoter and to Marta Danilkovich’s shop. Their operators alone are responsible for their content. No legal violations were apparent at the time the links were set.
