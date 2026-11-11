@@ -86,6 +86,11 @@ SEITEN = [
      "Videomitschnitte des Divites Quartetts: Vivaldi, Queen, AC/DC und "
      "Coldplay in eigenen Arrangements für Streichquartett.",
      "Videos und Repertoire"),
+    ("album",       "Album",      "Best of",
+     "Best of, das erste Album des Divites Quartetts: 17 Arrangements aus "
+     "dem Konzertprogramm, von Coldplay bis Metallica. Als USB-Karte und "
+     "digital.",
+     "Album Best of"),
     ("kontakt",     "Kontakt",    "Kontakt",
      "Ein Streichquartett für Konzerte und Veranstaltungen buchen. "
      "Anfragen an das Divites Quartett.",
