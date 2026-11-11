@@ -190,6 +190,13 @@ TEXTE = {
         "nav_label": "Hauptnavigation",
         "umschalter": ("EN", "en", "EN – English version"),
         "locale": "de_DE",
+        "stadt": "Stadt:",
+        "alle": "Alle",
+        "abgesagt": "Abgesagt",
+        "vergangen": "Vergangene Konzerte",
+        "keine": "Zurzeit sind keine Termine angekündigt.",
+        "ohne_ort": "Ohne Ortsangabe",
+        "titel": "Titel",
     },
     "en": {
         "sprung": "Skip to content",
@@ -198,6 +205,13 @@ TEXTE = {
         "nav_label": "Main navigation",
         "umschalter": ("DE", "de", "DE – Deutsche Fassung"),
         "locale": "en_GB",
+        "stadt": "City:",
+        "alle": "All",
+        "abgesagt": "Cancelled",
+        "vergangen": "Past concerts",
+        "keine": "No concerts announced at the moment.",
+        "ohne_ort": "No location given",
+        "titel": "tracks",
     },
 }
 
@@ -269,6 +283,14 @@ MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni",
           "Juli", "August", "September", "Oktober", "November", "Dezember"]
 WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag",
               "Freitag", "Samstag", "Sonntag"]
+MONATE_EN = ["January", "February", "March", "April", "May", "June",
+             "July", "August", "September", "October", "November", "December"]
+WOCHENTAGE_EN = ["Monday", "Tuesday", "Wednesday", "Thursday",
+                 "Friday", "Saturday", "Sunday"]
+
+
+def monate(sprache):
+    return MONATE_EN if sprache == "en" else MONATE
 
 
 class Abbruch(Exception):
@@ -339,7 +361,11 @@ def termine_lesen(pfad):
     return termine
 
 
-def datum_lang(tag):
+def datum_lang(tag, sprache="de"):
+    """'Mittwoch, 11. November 2026' bzw. britisch 'Wednesday, 11 November 2026'."""
+    if sprache == "en":
+        return "%s, %d %s %d" % (WOCHENTAGE_EN[tag.weekday()], tag.day,
+                                 MONATE_EN[tag.month - 1], tag.year)
     return "%s, %d. %s %d" % (WOCHENTAGE[tag.weekday()], tag.day,
                               MONATE[tag.month - 1], tag.year)
 
@@ -378,7 +404,7 @@ def zeitzone(tag, uhrzeit):
     return "+02:00"
 
 
-def stadt_aus_adresse(adresse):
+def stadt_aus_adresse(adresse, sprache="de"):
     """
     Zieht die Stadt aus der Adresse: alles nach der Postleitzahl.
 
@@ -390,7 +416,7 @@ def stadt_aus_adresse(adresse):
     import re as _re
     m = _re.search(r"\b\d{5}\s+(.+)$", adresse.strip())
     if not m:
-        return adresse.strip() or "Ohne Ortsangabe"
+        return adresse.strip() or TEXTE[sprache]["ohne_ort"]
     stadt = m.group(1).strip()
     # "Frankfurt am Main" bleibt so — Abkuerzen waere eine Behauptung
     # ueber den Sprachgebrauch, die niemand verlangt hat.
@@ -419,7 +445,7 @@ def adresse_zerlegen(adresse):
             "addressCountry": "DE"}
 
 
-def termin_html(t, folge=False):
+def termin_html(t, folge=False, sprache="de"):
     """Eine Terminzeile. folge=True bei mehreren Konzerten am selben Tag."""
     klassen = "termin"
     if t["abgesagt"]:
@@ -435,17 +461,19 @@ def termin_html(t, folge=False):
     # um 22 Uhr alle drei vorbei, standen mit reiner Tagesgenauigkeit aber
     # bis Mitternacht unter "die naechsten Konzerte".
     a.append('  <li class="%s" data-ort="%s" data-datum="%sT%s">'
-             % (klassen, html.escape(stadt_aus_adresse(t["adresse"]), True),
+             % (klassen, html.escape(stadt_aus_adresse(t["adresse"], sprache), True),
                 t["datum"].isoformat(), t["uhrzeit"]))
     a.append('    <div class="termin__marke">')
     a.append('      <span class="termin__tag">%02d</span>' % t["datum"].day)
-    a.append('      <span class="termin__monat">%s</span>' % MONATE[t["datum"].month - 1][:3])
+    a.append('      <span class="termin__monat">%s</span>' % monate(sprache)[t["datum"].month - 1][:3])
     a.append('      <span class="termin__jahr">%d</span>' % t["datum"].year)
     a.append('    </div>')
     a.append('    <div class="termin__inhalt">')
     a.append('      <h3 class="termin__programm">%s</h3>' % html.escape(t["programm"]))
-    a.append('      <p class="termin__wann"><time datetime="%sT%s">%s, %s Uhr</time></p>'
-             % (t["datum"].isoformat(), t["uhrzeit"], datum_lang(t["datum"]), t["uhrzeit"]))
+    # Britisch ohne "Uhr": 24-Stunden-Zeit ist dort ueblich und eindeutig.
+    a.append('      <p class="termin__wann"><time datetime="%sT%s">%s, %s%s</time></p>'
+             % (t["datum"].isoformat(), t["uhrzeit"], datum_lang(t["datum"], sprache),
+                t["uhrzeit"], "" if sprache == "en" else " Uhr"))
     if t["ticket"]:
         ort = ('<a class="termin__ort" href="%s" rel="noopener">%s</a>'
                % (html.escape(t["ticket"], True), html.escape(t["ort"])))
@@ -454,7 +482,7 @@ def termin_html(t, folge=False):
     a.append('      <p class="termin__wo">%s<span class="termin__adresse">%s</span></p>'
              % (ort, html.escape(t["adresse"])))
     if t["abgesagt"]:
-        a.append('      <p class="termin__hinweis">Abgesagt</p>')
+        a.append('      <p class="termin__hinweis">%s</p>' % TEXTE[sprache]["abgesagt"])
     a.append('    </div>')
     a.append('  </li>')
     return "\n".join(a)
@@ -491,7 +519,7 @@ def album_sekunden(dauer):
     return int(m.group(1)) * 60 + int(m.group(2))
 
 
-def titelliste_html():
+def titelliste_html(sprache="de"):
     """
     Die Titelliste der Albumseite. Die Summe wird aus den Dauern gerechnet,
     nicht abgeschrieben: Kommt ein Titel dazu oder faellt einer weg, stimmt
@@ -512,8 +540,8 @@ def titelliste_html():
     minuten = summe // 60
     stunden, minuten = divmod(minuten, 60)
     laenge = ("%d h %d min" % (stunden, minuten)) if stunden else ("%d min" % minuten)
-    zeilen.append('<p class="titelliste__summe">%d Titel · %s</p>'
-                  % (len(ALBUM["titelliste"]), laenge))
+    zeilen.append('<p class="titelliste__summe">%d %s · %s</p>'
+                  % (len(ALBUM["titelliste"]), TEXTE[sprache]["titel"], laenge))
     return "\n".join(zeilen)
 
 
@@ -551,7 +579,7 @@ def zeitfenster(inhalt, heute):
     return ZEITFENSTER_TAG.sub(_ersetzen, inhalt)
 
 
-def termine_html(termine, heute, nur_naechste=None):
+def termine_html(termine, heute, nur_naechste=None, sprache="de"):
     """Baut die Terminliste. Orte werden nur verlinkt, wenn ein Link da ist."""
     kommend = [t for t in termine if t["datum"] >= heute]
     vergangen = [t for t in termine if t["datum"] < heute]
@@ -560,7 +588,7 @@ def termine_html(termine, heute, nur_naechste=None):
 
     orte = []
     for t in kommend:
-        st = stadt_aus_adresse(t["adresse"])
+        st = stadt_aus_adresse(t["adresse"], sprache)
         if st not in orte:
             orte.append(st)
     orte.sort()
@@ -570,10 +598,10 @@ def termine_html(termine, heute, nur_naechste=None):
     # Filter nur anbieten, wenn es ueberhaupt etwas zu filtern gibt.
     if not nur_naechste and len(orte) > 1:
         teile.append('<div class="filter" data-filter hidden>')
-        teile.append('  <span class="filter__titel" id="filter-titel">Stadt:</span>')
+        teile.append('  <span class="filter__titel" id="filter-titel">%s</span>' % TEXTE[sprache]["stadt"])
         teile.append('  <div class="filter__knoepfe" role="group" aria-labelledby="filter-titel">')
         teile.append('    <button type="button" class="filter__knopf" '
-                     'data-ort="*" aria-pressed="true">Alle</button>')
+                     'data-ort="*" aria-pressed="true">%s</button>' % TEXTE[sprache]["alle"])
         for ort in orte:
             teile.append('    <button type="button" class="filter__knopf" data-ort="%s" '
                          'aria-pressed="false">%s</button>'
@@ -605,11 +633,11 @@ def termine_html(termine, heute, nur_naechste=None):
                     kennung = "m-%04d-%02d" % mk
                     aus.append('<section class="monat" data-monat aria-labelledby="%s">' % kennung)
                     aus.append('<h2 class="monat__titel" id="%s">%s <span class="monat__jahr">%d</span></h2>'
-                               % (kennung, MONATE[mk[1] - 1], mk[0]))
+                               % (kennung, monate(sprache)[mk[1] - 1], mk[0]))
                     aus.append('<ul class="termine" data-termine>')
                     monat_jetzt, offen, letzter_tag = mk, True, None
                 folge = (letzter_tag == t["datum"])
-                aus.append(termin_html(t, folge))
+                aus.append(termin_html(t, folge, sprache))
                 letzter_tag = t["datum"]
             if offen:
                 aus.append('</ul>')
@@ -627,24 +655,24 @@ def termine_html(termine, heute, nur_naechste=None):
             # termin_html statt einer zweiten, fast gleichen Fassung an
             # dieser Stelle. Die Dopplung hatte data-datum nicht bekommen
             # und haette die Vergangenen stumm vom Abgleich ausgenommen.
-            aus.append(termin_html(t))
+            aus.append(termin_html(t, sprache=sprache))
         aus.append('</ul>')
         return "\n".join(aus)
 
     if kommend:
         teile.append(liste(kommend, nach_monaten=not nur_naechste))
     else:
-        teile.append('<p class="leer">Zurzeit sind keine Termine angekuendigt.</p>')
+        teile.append('<p class="leer">%s</p>' % TEXTE[sprache]["keine"])
 
     # Der Bereich fuer Vergangenes wird immer angelegt, auch wenn er heute
     # leer ist: termine.js braucht ein Ziel, in das es Termine schieben
     # kann, die seit dem letzten Export verstrichen sind.
     if not nur_naechste:
         teile.append('<div data-vergangen%s>' % ('' if vergangen else ' hidden'))
-        teile.append('<h2 class="termine__trenner">Vergangene Konzerte</h2>')
+        teile.append('<h2 class="termine__trenner">%s</h2>' % TEXTE[sprache]["vergangen"])
         teile.append('<ul class="termine" data-termine data-vergangen-liste>')
         for t in reversed(vergangen):
-            teile.append(termin_html(t))
+            teile.append(termin_html(t, sprache=sprache))
         teile.append('</ul>')
         teile.append('</div>')
 
@@ -1322,6 +1350,7 @@ def main():
         os.makedirs(args.ausgabe, exist_ok=True)
 
         liste_voll, anz_kommend, anz_vergangen = termine_html(termine, heute)
+        listen = {"de": (liste_voll,)}
         # Alle kommenden ins HTML, nicht nur drei: Welche drei die
         # Startseite zeigt, entscheidet termine.js im Browser. Jede feste
         # Obergrenze ist eine Wette darauf, wie viele Termine zwischen zwei
@@ -1332,6 +1361,10 @@ def main():
         # Ohne JavaScript stehen dann alle Termine auf der Startseite. Das
         # ist lang, aber richtig; drei veraltete waeren kurz und falsch.
         liste_kurz, _, _ = termine_html(termine, heute, nur_naechste=len(termine) or 1)
+        listen["de"] = (liste_voll, liste_kurz)
+        listen["en"] = (termine_html(termine, heute, sprache="en")[0],
+                        termine_html(termine, heute, nur_naechste=len(termine) or 1,
+                                     sprache="en")[0])
 
         # Bilder zuerst, damit beim Seitenbau ihr Fingerabdruck vorliegt.
         bilder_ziel = os.path.join(args.ausgabe, "bilder")
@@ -1361,10 +1394,10 @@ def main():
                 v = fingerabdruck(os.path.join(args.ausgabe, "bilder", os.path.basename(datei)))
                 return 'src="%s?v=%s"' % (datei, v) if v else m.group(0)
             inhalt = re.sub(r'src="(bilder/[^"?]+)"', _bild_v, inhalt)
-            inhalt = inhalt.replace("<p>{{TERMINE}}</p>", liste_voll)
-            inhalt = inhalt.replace("<p>{{TERMINE_KURZ}}</p>", liste_kurz)
+            inhalt = inhalt.replace("<p>{{TERMINE}}</p>", listen[sprache][0])
+            inhalt = inhalt.replace("<p>{{TERMINE_KURZ}}</p>", listen[sprache][1])
             inhalt = inhalt.replace("<p>{{PROGRAMME}}</p>", programme_html(termine))
-            inhalt = inhalt.replace("<p>{{TITELLISTE}}</p>", titelliste_html())
+            inhalt = inhalt.replace("<p>{{TITELLISTE}}</p>", titelliste_html(sprache))
             inhalt = zeitfenster(inhalt, heute)
             ziel = "%s.html" % ausgabe
             if sprache == "en":
