@@ -96,6 +96,46 @@ SEITEN = [
      "Datenschutzerklärung.", ""),
 ]
 
+# Das Album, an einer Stelle. Titelliste und strukturierte Daten werden
+# beide hieraus gebaut; zwei Abschriften derselben Liste laufen sonst
+# auseinander wie die Besetzung im JSON-LD bis zum 29.09.2026.
+#
+# Titel ohne Interpreten, auf Victors Wunsch (11.11.2026), wie auf Martas
+# Seite. Der Albumtitel lautet "Divites Quartett - Best of"; der Zusatz
+# "(Acoustic)" von Martas Seite entfaellt.
+#
+# Bandcamp und Streaming bleiben leer, bis die Adressen feststehen. Solange
+# erscheint dafuer nichts auf der Seite.
+ALBUM = {
+    "titel": "Best of",
+    "erschienen": "2026-11-12",      # Bandcamp, digital
+    "usb_ab": "2026-12-11",          # USB-Karte wird ausgeliefert
+    "streaming_ab": "2027-01-30",
+    "bestellen": "https://marta.danilkovich.com/cd",
+    "bandcamp": "",                  # nachtragen, sobald Marta den Link schickt
+    "streaming": [],                 # [("Spotify", "https://..."), ...] ab Januar
+    "cover": "bilder/album_best_of_cover.jpg",
+    "titelliste": [
+        ("Sky Full of Stars", "3:34"),
+        ("Dancing on My Own", "2:54"),
+        ("Mamma Mia", "3:34"),
+        ("Discombobulate", "2:21"),
+        ("Time", "4:59"),
+        ("He’s a Pirate", "2:47"),
+        ("Livin’ on a Prayer", "4:12"),
+        ("In the Air Tonight", "4:52"),
+        ("Something Just Like This", "4:27"),
+        ("Fix You", "5:03"),
+        ("Bad Guy", "3:17"),
+        ("Shivers", "3:33"),
+        ("Bad Habits", "3:44"),
+        ("Skyfall", "4:42"),
+        ("Bohemian Rhapsody", "6:03"),
+        ("Nothing Else Matters", "5:57"),
+        ("Smoke on the Water", "3:34"),
+    ],
+}
+
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni",
           "Juli", "August", "September", "Oktober", "November", "Dezember"]
 WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag",
@@ -311,6 +351,40 @@ def programme_html(termine):
     for name, _ in sortiert:
         zeilen.append("<li>%s</li>" % html.escape(name))
     zeilen.append("</ul>")
+    return "\n".join(zeilen)
+
+
+def album_sekunden(dauer):
+    """'3:34' -> 214. Bricht bei allem anderen ab."""
+    m = re.match(r"^(\d+):(\d{2})$", dauer)
+    if not m or int(m.group(2)) > 59:
+        raise Abbruch("Albumtitel: unlesbare Dauer %r" % dauer)
+    return int(m.group(1)) * 60 + int(m.group(2))
+
+
+def titelliste_html():
+    """
+    Die Titelliste der Albumseite. Die Summe wird aus den Dauern gerechnet,
+    nicht abgeschrieben: Kommt ein Titel dazu oder faellt einer weg, stimmt
+    sie trotzdem.
+    """
+    zeilen = ['<ol class="titelliste">']
+    summe = 0
+    for titel, dauer in ALBUM["titelliste"]:
+        if not titel.strip() or "<" in titel:
+            raise Abbruch("Albumtitel: leerer oder ungueltiger Titel %r" % titel)
+        summe += album_sekunden(dauer)
+        zeilen.append('<li><span class="titelliste__titel">%s</span> '
+                      '<span class="titelliste__dauer">%s</span></li>'
+                      % (html.escape(titel), html.escape(dauer)))
+    zeilen.append("</ol>")
+    # Abgeschnitten, nicht gerundet: 69:33 ist "1 h 9 min", so steht es
+    # auch auf Martas Seite und auf jedem Player.
+    minuten = summe // 60
+    stunden, minuten = divmod(minuten, 60)
+    laenge = ("%d h %d min" % (stunden, minuten)) if stunden else ("%d min" % minuten)
+    zeilen.append('<p class="titelliste__summe">%d Titel · %s</p>'
+                  % (len(ALBUM["titelliste"]), laenge))
     return "\n".join(zeilen)
 
 
@@ -1049,6 +1123,7 @@ def main():
             inhalt = inhalt.replace("<p>{{TERMINE}}</p>", liste_voll)
             inhalt = inhalt.replace("<p>{{TERMINE_KURZ}}</p>", liste_kurz)
             inhalt = inhalt.replace("<p>{{PROGRAMME}}</p>", programme_html(termine))
+            inhalt = inhalt.replace("<p>{{TITELLISTE}}</p>", titelliste_html())
             ziel = "index.html" if name == "start" else "%s.html" % name
             erwartet.add(ziel)
             if name == "start":
