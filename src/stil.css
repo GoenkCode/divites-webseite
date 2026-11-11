@@ -399,6 +399,19 @@ a.termin__ort:hover { color: var(--akzent); }
   font-family: var(--grotesk); font-size: .75rem;
   letter-spacing: .1em; text-transform: uppercase; color: var(--tinte-matt);
 }
+/* Nur auf der englischen Startseite: Die Zitate sind uebersetzt, und das
+   muss dastehen (11.11.2026). Klein und unter dem Wechsel, damit es nicht
+   mit den Zitaten konkurriert. */
+.stimmen__hinweis {
+  max-width: var(--spalte);
+  margin: calc(-1 * var(--s4)) auto 0;
+  padding: 0 var(--s3) var(--s4);
+  font-family: var(--grotesk);
+  font-size: .75rem;
+  letter-spacing: .04em;
+  color: var(--tinte-matt);
+  text-align: center;
+}
 
 /* --- Medien und Mitglieder ----------------------------------------------- */
 

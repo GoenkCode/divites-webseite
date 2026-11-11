@@ -190,6 +190,7 @@ TEXTE = {
         "nav_label": "Hauptnavigation",
         "umschalter": ("EN", "en", "EN – English version"),
         "locale": "de_DE",
+        "og_alt": OG_ALT,
         "stadt": "Stadt:",
         "alle": "Alle",
         "abgesagt": "Abgesagt",
@@ -205,6 +206,8 @@ TEXTE = {
         "nav_label": "Main navigation",
         "umschalter": ("DE", "de", "DE – Deutsche Fassung"),
         "locale": "en_GB",
+        "og_alt": ("The Divites Quartett with violin, viola and cello on the "
+                   "stage of the Friedrich-von-Thiersch-Saal at the Kurhaus Wiesbaden"),
         "stadt": "City:",
         "alle": "All",
         "abgesagt": "Cancelled",
@@ -1146,12 +1149,12 @@ def social_kopf(titel, beschreibung, url, sprache="de"):
         ('meta', 'property', 'og:image', bild),
         ('meta', 'property', 'og:image:width', str(OG_BREITE)),
         ('meta', 'property', 'og:image:height', str(OG_HOEHE)),
-        ('meta', 'property', 'og:image:alt', OG_ALT),
+        ('meta', 'property', 'og:image:alt', TEXTE[sprache]["og_alt"]),
         ('meta', 'name', 'twitter:card', 'summary_large_image'),
         ('meta', 'name', 'twitter:title', titel),
         ('meta', 'name', 'twitter:description', beschreibung),
         ('meta', 'name', 'twitter:image', bild),
-        ('meta', 'name', 'twitter:image:alt', OG_ALT),
+        ('meta', 'name', 'twitter:image:alt', TEXTE[sprache]["og_alt"]),
     ]
     return "\n".join('<%s %s="%s" content="%s">' % (t, a, k, html.escape(v, quote=True))
                      for t, a, k, v in m)

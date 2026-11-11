@@ -2,10 +2,10 @@
 <div class="auftakt__innen">
 <div class="auftakt__text">
 <h1>Divites<br>Quartett</h1>
-<p class="auftakt__unter">Vivaldi und Metallica. Vier Streichinstrumente, keine Verstärker.</p>
+<p class="auftakt__unter">Vivaldi and Metallica. Four string instruments, no amplifiers.</p>
 </div>
 <figure class="auftakt__bild">
-<img src="bilder/quartett_kurhaus_frontal.jpg" width="1600" height="2133" fetchpriority="high" alt="Die vier Musikerinnen und Musiker des Divites Quartetts stehen mit Violoncello, Bratsche und zwei Violinen auf der Bühne des leeren Friedrich-von-Thiersch-Saals im Kurhaus Wiesbaden">
+<img src="bilder/quartett_kurhaus_frontal.jpg" width="1600" height="2133" fetchpriority="high" alt="The four musicians of the Divites Quartett standing with cello, viola and two violins on the stage of the empty Friedrich-von-Thiersch-Saal at the Kurhaus Wiesbaden">
 </figure>
 </div>
 </section>
@@ -13,57 +13,58 @@
 <section class="band band--tief">
 <div class="stimmen" data-stimmen>
 <figure class="stimme">
-<p>Insgesamt war ein niveauvolles und emotional packendes Konzert auf Topniveau zu erleben: eine reine Freude.</p>
+<p>All in all, a sophisticated and emotionally gripping concert of the highest calibre: a pure joy.</p>
 <figcaption>Gießener Anzeiger</figcaption>
 </figure>
 <figure class="stimme">
-<p>Super performance, musikalisch einwandfrei und jedem zu empfehlen. Ein klasse Abend. Gerne kommen wir wieder.</p>
-<figcaption>Dirk E., Google-Rezension</figcaption>
+<p>Super performance, musically flawless and one to recommend to anyone. A great evening. We’ll be back.</p>
+<figcaption>Dirk E., Google review</figcaption>
 </figure>
 <figure class="stimme">
-<p>Das Quartett musizierte außerordentlich präzise, vor allem jedoch mit enormer Hingabe. Und das Publikum applaudierte sofort kräftig.</p>
+<p>The quartet played with extraordinary precision, but above all with enormous devotion. And the audience applauded loudly, straight away.</p>
 <figcaption>Gießener Anzeiger</figcaption>
 </figure>
 <figure class="stimme">
-<p>Tolle Künstler die es verstehen eine grandiose Stimmung aufzubauen und das Publikum mitzureißen</p>
-<figcaption>Peter H., Google-Rezension</figcaption>
+<p>Great artists who know how to build a terrific atmosphere and carry the audience with them</p>
+<figcaption>Peter H., Google review</figcaption>
 </figure>
 <figure class="stimme">
-<p>Die Songs waren gefühlvoll gespielt und der klassische Touch sorgte für noch mehr Emotionen als die originalen Versionen.</p>
+<p>The songs were played with real feeling, and the classical touch brought out even more emotion than the originals.</p>
 <figcaption>was-da-los.de, Darmstadt</figcaption>
 </figure>
 <figure class="stimme">
-<p>Wunderschönes Konzert! Die Arrangements so toll gespielt und charmant moderiert.</p>
-<figcaption>Sabrina Z., Google-Rezension</figcaption>
+<p>A beautiful concert! The arrangements played so well and charmingly introduced.</p>
+<figcaption>Sabrina Z., Google review</figcaption>
 </figure>
 <figure class="stimme">
-<p>Mit großer Spielfreude und technischer Präzision verband das Divites Quartett klassische Klangkultur mit der Energie moderner Musik.</p>
+<p>With great joy in playing and technical precision, the Divites Quartett combined classical sound with the energy of modern music.</p>
 <figcaption>Markt Sulzbach am Main</figcaption>
 </figure>
 <figure class="stimme">
-<p>War ein super Event, Rock und Klassik passt zusammen</p>
-<figcaption>Anja L., Google-Rezension</figcaption>
+<p>A super event, rock and classical go together</p>
+<figcaption>Anja L., Google review</figcaption>
 </figure>
 </div>
+<p class="stimmen__hinweis">Quotes translated from German.</p>
 </section>
 
-## Neues Album
+## New album
 
-<p data-bis="2026-12-11">„Best of“ erscheint am 11. Dezember als USB-Karte: siebzehn Stücke aus dem Konzertprogramm. <a href="album.html">Zum Album</a></p>
-<p data-ab="2026-12-11">„Best of“ ist erschienen: siebzehn Stücke aus dem Konzertprogramm. <a href="album.html">Zum Album</a></p>
+<p data-bis="2026-12-11">‘Best of’ comes out on 11 December on USB card: seventeen pieces from the concert programme. <a href="album.html">See the album</a></p>
+<p data-ab="2026-12-11">‘Best of’ is out: seventeen pieces from the concert programme. <a href="album.html">See the album</a></p>
 
-## Die nächsten Konzerte
+## Upcoming concerts
 
 {{TERMINE_KURZ}}
 
-## Über das Ensemble
+## About the ensemble
 
-Divites kommt vom lateinischen *dives*: reich. In diesem Fall steht es für ein reichhaltiges Repertoire aus verschiedensten Genres, von Klassikern über Filmmusik und Disco-Hits bis hin zu modernen Rock- und Heavy-Metal-Songs.
+Divites comes from the Latin *dives*: rich. Here it stands for a rich repertoire across every kind of genre, from the classics through film music and disco hits to modern rock and heavy metal.
 
-Vivaldi. Metallica. Hans Zimmer. Queen. Vier Streichinstrumente, eigene Arrangements, kein einziger Verstärker. Was im Original nach Stadion klingt, klingt hier nach Saal. Und funktioniert trotzdem.
+Vivaldi. Metallica. Hans Zimmer. Queen. Four string instruments, original arrangements, not a single amplifier. What sounds like a stadium in the original sounds like a concert hall here. And still works.
 
-Zwischen den Stücken wird geredet. Kurz, mit Humor, ohne Programmheft-Prosa. Man erfährt, warum ein Stück auf dem Programm steht, und lacht zwischendurch. Wer Angst vor Musikwissenschaft hat: unbegründet.
+Between the pieces, there is talking. Short, with humour, no programme-note prose. You find out why a piece made the programme, and laugh along the way. Afraid of musicology? No need.
 
-Marta Danilkovich hat das Quartett 2020 gegründet. Gespielt wird bei Kerzenlicht, in der Jahrhunderthalle Frankfurt, im Wiesbadener Kurhaus, im Schlosstheater im Neuen Palais in Berlin. Die meisten Konzerte sind ausverkauft.
+Marta Danilkovich founded the quartet in 2020. It plays by candlelight, at the Jahrhunderthalle in Frankfurt, the Kurhaus in Wiesbaden, the Schlosstheater in the Neues Palais in Berlin. Most concerts sell out.
 
-Das Quartett besteht aus einem Kreis von Musikerinnen und Musikern, die sich abwechseln, jede und jeder mit eigener Laufbahn: Solocellist eines Staatstheaters, Preisträgerin des Mendelssohn-Wettbewerbs und ECHO-Klassik-Preisträger.
+The quartet is a circle of musicians who take turns, each with a career of their own: the principal cellist of a state theatre, a prizewinner of the Mendelssohn Competition and an ECHO Klassik winner.
