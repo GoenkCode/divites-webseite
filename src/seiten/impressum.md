@@ -25,4 +25,4 @@ Porträt Karolina Rybka: Nils Heck
 
 ## Haftung für Links
 
-Diese Seite verweist auf Ticketseiten des Veranstalters. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.
+Diese Seite verweist auf Ticketseiten des Veranstalters und auf den Shop von Marta Danilkovich. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.

@@ -6,6 +6,8 @@ Jedes Programm ist ein eigener Abend, gespielt von vier Streichinstrumenten in e
 
 {{PROGRAMME}}
 
+Siebzehn dieser Arrangements gibt es auch als Album: [Best of](album.html).
+
 ## Mitschnitte
 
 <ul class="raster raster--video">
