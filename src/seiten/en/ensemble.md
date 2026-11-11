@@ -13,7 +13,7 @@
 <img class="portraet karte__vorn" src="bilder/portraet_marta.jpg" width="380" height="507" alt="Marta Danilkovich, violinist, founder and director of the Divites Quartett" loading="lazy">
 <div class="karte__hinten">
 <p>Violinist from Minsk, based in Frankfurt am Main since 2013. Studied at the Belarusian State Academy of Music. As a soloist and chamber musician she has played at Weill Recital Hall at Carnegie Hall and the Mozarteum Salzburg, among others. She founded the Divites Quartett and directs it. Her violin was made by M.&nbsp;Deconet around 1750.</p>
-<p class="mitglied__mehr"><a href="https://drive.google.com/file/d/1jjNA6OIDN4h7lkSAZuf8Jxp_3PZL6wZJ/view" rel="noopener">Full biography (PDF, German)</a></p>
+<p class="mitglied__mehr"><a href="https://drive.google.com/file/d/1i0Qz3I9QSaUmDa2ySsgHBnZid240e8fk/view" rel="noopener">Full biography (PDF)</a></p>
 </div>
 </div>
 </div>

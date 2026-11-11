@@ -187,6 +187,7 @@ TEXTE = {
     "de": {
         "sprung": "Zum Inhalt springen",
         "bio": "Biografie Marta Danilkovich",
+        "bio_url": "https://drive.google.com/file/d/1jjNA6OIDN4h7lkSAZuf8Jxp_3PZL6wZJ/view",
         "nav_label": "Hauptnavigation",
         "umschalter": ("EN", "en", "EN – English version"),
         "locale": "de_DE",
@@ -201,8 +202,9 @@ TEXTE = {
     },
     "en": {
         "sprung": "Skip to content",
-        # Eine englische Fassung der Biografie gibt es noch nicht (11.11.2026).
-        "bio": "Biography Marta Danilkovich (German)",
+        # Englische Fassung seit dem 11.11.2026, von Victor nachgereicht.
+        "bio": "Biography Marta Danilkovich",
+        "bio_url": "https://drive.google.com/file/d/1i0Qz3I9QSaUmDa2ySsgHBnZid240e8fk/view",
         "nav_label": "Main navigation",
         "umschalter": ("DE", "de", "DE – Deutsche Fassung"),
         "locale": "en_GB",
@@ -1244,8 +1246,8 @@ def seite_bauen(vorlage, name, titel, beschreibung, inhalt, braucht_filter,
                      html.escape(label), text))
     menue = {n: nav for n, _, nav, _, _, _ in seiten_daten(sprache)}
     fuss = "\n".join([
-        '      <li><a href="https://drive.google.com/file/d/1jjNA6OIDN4h7lkSAZuf8Jxp_3PZL6wZJ/view" rel="noopener">%s</a></li>'
-        % TEXTE[sprache]["bio"],
+        '      <li><a href="%s" rel="noopener">%s</a></li>'
+        % (TEXTE[sprache]["bio_url"], TEXTE[sprache]["bio"]),
         '      <li><a href="%s">%s</a></li>' % (verweis("impressum", sprache, sprache), menue["impressum"]),
         '      <li><a href="%s">%s</a></li>' % (verweis("datenschutz", sprache, sprache), menue["datenschutz"]),
     ])
