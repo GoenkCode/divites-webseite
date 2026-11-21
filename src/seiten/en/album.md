@@ -7,6 +7,7 @@
 <p class="album__daten">17 tracks · 1 h 9 min · USB card in a box</p>
 <p class="album__kauf" data-bis="2026-12-11"><a class="album__knopf" href="https://marta.danilkovich.com/cd" rel="noopener">Pre-order</a><span class="album__hinweis">Shipping from 11 December 2026</span></p>
 <p class="album__kauf" data-ab="2026-12-11"><a class="album__knopf" href="https://marta.danilkovich.com/cd" rel="noopener">Order</a></p>
+{{BANDCAMP}}
 <p class="album__hinweis" data-bis="2027-01-30">Also on streaming services from 30 January 2027.</p>
 </div>
 </section>

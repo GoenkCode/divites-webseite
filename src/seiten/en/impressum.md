@@ -28,4 +28,4 @@ Portrait Karolina Rybka: Nils Heck
 
 ## Liability for links
 
-This site links to the ticket pages of the promoter and to Marta Danilkovich’s shop. Their operators alone are responsible for their content. No legal violations were apparent at the time the links were set.
+This site links to the ticket pages of the promoter and to Marta Danilkovich’s shop and Bandcamp page. Their operators alone are responsible for their content. No legal violations were apparent at the time the links were set.

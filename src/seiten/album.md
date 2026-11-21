@@ -7,6 +7,7 @@
 <p class="album__daten">17 Titel · 1 h 9 min · USB-Karte in der Box</p>
 <p class="album__kauf" data-bis="2026-12-11"><a class="album__knopf" href="https://marta.danilkovich.com/cd" rel="noopener">Vorbestellen</a><span class="album__hinweis">Auslieferung ab 11. Dezember 2026</span></p>
 <p class="album__kauf" data-ab="2026-12-11"><a class="album__knopf" href="https://marta.danilkovich.com/cd" rel="noopener">Bestellen</a></p>
+{{BANDCAMP}}
 <p class="album__hinweis" data-bis="2027-01-30">Ab 30. Januar 2027 auch bei den Streamingdiensten.</p>
 </div>
 </section>

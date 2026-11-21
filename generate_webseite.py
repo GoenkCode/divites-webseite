@@ -113,11 +113,11 @@ SEITEN = [
 # erscheint dafuer nichts auf der Seite.
 ALBUM = {
     "titel": "Best of",
-    "erschienen": "2026-11-12",      # Bandcamp, digital
+    "erschienen": "2026-11-26",      # Bandcamp, digital (Marta, 21.11.2026)
     "usb_ab": "2026-12-11",          # USB-Karte wird ausgeliefert
     "streaming_ab": "2027-01-30",
     "bestellen": "https://marta.danilkovich.com/cd",
-    "bandcamp": "",                  # nachtragen, sobald Marta den Link schickt
+    "bandcamp": "https://martadanilkovich.bandcamp.com/album/best-of",
     "streaming": [],                 # [("Spotify", "https://..."), ...] ab Januar
     "cover": "bilder/album_best_of_cover.jpg",
     "titelliste": [
@@ -522,6 +522,25 @@ def album_sekunden(dauer):
     if not m or int(m.group(2)) > 59:
         raise Abbruch("Albumtitel: unlesbare Dauer %r" % dauer)
     return int(m.group(1)) * 60 + int(m.group(2))
+
+
+def bandcamp_html(sprache="de"):
+    """
+    Zweiter Kaufknopf: digital bei Bandcamp. Nur ein Link, kein Player --
+    ein eingebetteter Player laedt von fremden Servern und machte das
+    Cookie-Banner faellig. Bis zum Erscheinungstag steht das Datum darunter;
+    das Zeitfenster nimmt es danach von selbst weg. Ohne Link: nichts.
+    """
+    if not ALBUM["bandcamp"]:
+        return ""
+    tag = datetime.date(*[int(x) for x in ALBUM["erschienen"].split("-")])
+    if sprache == "en":
+        knopf, hinweis = "Digital on Bandcamp", "Out on %d %s %d" % (tag.day, MONATE_EN[tag.month - 1], tag.year)
+    else:
+        knopf, hinweis = "Digital bei Bandcamp", "Erscheint am %d. %s %d" % (tag.day, MONATE[tag.month - 1], tag.year)
+    return ('<p class="album__kauf"><a class="album__knopf" href="%s" rel="noopener">%s</a>'
+            '<span class="album__hinweis" data-bis="%s">%s</span></p>'
+            % (html.escape(ALBUM["bandcamp"], True), knopf, ALBUM["erschienen"], hinweis))
 
 
 def titelliste_html(sprache="de"):
@@ -1407,6 +1426,7 @@ def main():
             inhalt = inhalt.replace("<p>{{TERMINE_KURZ}}</p>", listen[sprache][1])
             inhalt = inhalt.replace("<p>{{PROGRAMME}}</p>", programme_html(termine))
             inhalt = inhalt.replace("<p>{{TITELLISTE}}</p>", titelliste_html(sprache))
+            inhalt = inhalt.replace("<p>{{BANDCAMP}}</p>", bandcamp_html(sprache))
             inhalt = zeitfenster(inhalt, heute)
             ziel = "%s.html" % ausgabe
             if sprache == "en":

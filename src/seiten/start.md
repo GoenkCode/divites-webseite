@@ -49,7 +49,8 @@
 
 ## Neues Album
 
-<p data-bis="2026-12-11">„Best of“ erscheint am 11. Dezember als USB-Karte: siebzehn Stücke aus dem Konzertprogramm. <a href="album.html">Zum Album</a></p>
+<p data-bis="2026-11-26">„Best of“ erscheint am 26. November digital und am 11. Dezember als USB-Karte: siebzehn Stücke aus dem Konzertprogramm. <a href="album.html">Zum Album</a></p>
+<p data-ab="2026-11-26" data-bis="2026-12-11">„Best of“ ist digital erschienen, die USB-Karte folgt am 11. Dezember: siebzehn Stücke aus dem Konzertprogramm. <a href="album.html">Zum Album</a></p>
 <p data-ab="2026-12-11">„Best of“ ist erschienen: siebzehn Stücke aus dem Konzertprogramm. <a href="album.html">Zum Album</a></p>
 
 ## Die nächsten Konzerte

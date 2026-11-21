@@ -50,7 +50,8 @@
 
 ## New album
 
-<p data-bis="2026-12-11">‘Best of’ comes out on 11 December on USB card: seventeen pieces from the concert programme. <a href="album.html">See the album</a></p>
+<p data-bis="2026-11-26">‘Best of’ comes out digitally on 26 November and on USB card on 11 December: seventeen pieces from the concert programme. <a href="album.html">See the album</a></p>
+<p data-ab="2026-11-26" data-bis="2026-12-11">‘Best of’ is out digitally, with the USB card following on 11 December: seventeen pieces from the concert programme. <a href="album.html">See the album</a></p>
 <p data-ab="2026-12-11">‘Best of’ is out: seventeen pieces from the concert programme. <a href="album.html">See the album</a></p>
 
 ## Upcoming concerts
