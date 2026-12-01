@@ -1369,6 +1369,11 @@ def main():
 
     try:
         termine = termine_lesen(args.termine)
+        # Abgesagte Termine erscheinen nicht auf der Seite (Victor, 01.12.2026).
+        # Bis dahin standen sie durchgestrichen da. In termine.md bleiben sie
+        # mit Status "abgesagt" stehen, damit die Absage nachvollziehbar ist.
+        abgesagt = len([t for t in termine if t["abgesagt"]])
+        termine = [t for t in termine if not t["abgesagt"]]
 
         vorlage_pfad = os.path.join(HIER, "src", "vorlage.html")
         if not os.path.isfile(vorlage_pfad):
@@ -1505,7 +1510,6 @@ def main():
                 os.remove(pfad)
                 entfernt += 1
 
-        abgesagt = len([t for t in termine if t["abgesagt"]])
 
     except Abbruch as fehler:
         sys.stderr.write("\nABBRUCH: %s\n\n" % fehler)
@@ -1514,7 +1518,7 @@ def main():
     print("Termine gelesen:   %d" % len(termine))
     print("  davon kommend:   %d" % anz_kommend)
     print("  davon vergangen: %d" % anz_vergangen)
-    print("  davon abgesagt:  %d" % abgesagt)
+    print("  abgesagt, nicht angezeigt: %d" % abgesagt)
     print("Seiten gebaut:     %d" % gebaut)
     print("Statische Dateien: %d" % kopiert)
     if entfernt:
