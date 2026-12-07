@@ -42,6 +42,26 @@
   meldung.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
   leiste.appendChild(meldung);
 
+  /* "Zweiter Termin am selben Tag" (termin--folge) setzt der Generator
+     fuer die ungefilterte Liste. Blendet der Filter den ersten Termin
+     eines Tages aus, stuende der zweite ohne Datum da und saehe aus wie
+     ein weiterer Termin des Vortags -- am 07.12.2026 hing so der
+     13. Dezember unter dem 12. Deshalb nach jedem Filtern neu rechnen,
+     nur ueber die sichtbaren Eintraege. Die Vergangen-Liste bleibt
+     aussen vor: Dort steht jedes Datum ausgeschrieben (termine.js). */
+  function folgeNeuSetzen() {
+    listen.forEach(function (l) {
+      if (l.hasAttribute("data-vergangen-liste")) return;
+      var letzterTag = null;
+      Array.prototype.forEach.call(l.querySelectorAll(".termin"), function (li) {
+        if (li.hidden) return;
+        var tag = (li.getAttribute("data-datum") || "").slice(0, 10);
+        li.classList.toggle("termin--folge", tag !== "" && tag === letzterTag);
+        letzterTag = tag;
+      });
+    });
+  }
+
   function filtern(ort) {
     var sichtbar = 0;
     eintraege.forEach(function (eintrag) {
@@ -49,6 +69,7 @@
       eintrag.hidden = !treffer;
       if (treffer) sichtbar++;
     });
+    folgeNeuSetzen();
     knoepfe.forEach(function (knopf) {
       knopf.setAttribute("aria-pressed",
         knopf.getAttribute("data-ort") === ort ? "true" : "false");
