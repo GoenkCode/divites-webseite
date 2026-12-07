@@ -104,6 +104,21 @@
 
   if (umzuhaengen.length) block.hidden = false;
 
+  // War der erste Termin eines Tages schon, ist er eben umgezogen. Der
+  // zweite traegt aber noch termin--folge vom Generator und stuende ohne
+  // Datum da -- als Termin des Vortags gelesen (am 07.12.2026 gefunden:
+  // 12.12. um 17 Uhr, Frankenthal 18:30 ohne Datum). Deshalb je Monat neu
+  // rechnen. filter.js tut dasselbe nach jedem Filtern.
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-monat] [data-termine]"), function (l) {
+      var letzterTag = null;
+      Array.prototype.forEach.call(l.querySelectorAll(".termin"), function (li) {
+        var tag = (li.getAttribute("data-datum") || "").slice(0, 10);
+        li.classList.toggle("termin--folge", tag !== "" && tag === letzterTag);
+        letzterTag = tag;
+      });
+    });
+
   // Monate, aus denen alles abgewandert ist, verschwinden mitsamt ihrer
   // Ueberschrift. Sonst stuende "September 2026" ueber einer leeren Liste.
   Array.prototype.forEach.call(

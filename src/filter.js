@@ -62,6 +62,18 @@
     });
   }
 
+  /* Monate und der Vergangen-Block, in denen nach dem Filtern nichts
+     mehr sichtbar ist, verschwinden mitsamt Ueberschrift. Sonst stuende
+     beim Filter "Heidelberg" ein leeres "Januar 2027" da (07.12.2026).
+     Dieselbe Regel deckt ab, was termine.js schon ausgeblendet hat:
+     Ein Monat ohne einen einzigen Termin bleibt auch bei "Alle" weg. */
+  function abschnitteNeuSetzen() {
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-monat], [data-vergangen]"), function (a) {
+        a.hidden = !a.querySelector(".termin:not([hidden])");
+      });
+  }
+
   function filtern(ort) {
     var sichtbar = 0;
     eintraege.forEach(function (eintrag) {
@@ -70,6 +82,7 @@
       if (treffer) sichtbar++;
     });
     folgeNeuSetzen();
+    abschnitteNeuSetzen();
     knoepfe.forEach(function (knopf) {
       knopf.setAttribute("aria-pressed",
         knopf.getAttribute("data-ort") === ort ? "true" : "false");
