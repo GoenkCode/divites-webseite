@@ -13,15 +13,15 @@
 <section class="band band--tief">
 <div class="stimmen" data-stimmen>
 <figure class="stimme">
-<p>All in all, a sophisticated and emotionally gripping concert of the highest calibre: a pure joy.</p>
-<figcaption>Gießener Anzeiger</figcaption>
+<p>With joy in playing and technical precision, the four musicians combine classical sound with the energy of modern film music.</p>
+<figcaption>Wiesbadener Kurier</figcaption>
 </figure>
 <figure class="stimme">
 <p>Super performance, musically flawless and one to recommend to anyone. A great evening. We’ll be back.</p>
 <figcaption>Dirk E., Google review</figcaption>
 </figure>
 <figure class="stimme">
-<p>The quartet played with extraordinary precision, but above all with enormous devotion. And the audience applauded loudly, straight away.</p>
+<p>All in all, a sophisticated and emotionally gripping concert of the highest calibre: a pure joy.</p>
 <figcaption>Gießener Anzeiger</figcaption>
 </figure>
 <figure class="stimme">
@@ -43,6 +43,14 @@
 <figure class="stimme">
 <p>A super event, rock and classical go together</p>
 <figcaption>Anja L., Google review</figcaption>
+</figure>
+<figure class="stimme">
+<p>The enthusiastic applause makes an encore inevitable.</p>
+<figcaption>Wiesbadener Kurier</figcaption>
+</figure>
+<figure class="stimme">
+<p>The quartet played with extraordinary precision, but above all with enormous devotion. And the audience applauded loudly, straight away.</p>
+<figcaption>Gießener Anzeiger</figcaption>
 </figure>
 </div>
 <p class="stimmen__hinweis">Quotes translated from German.</p>

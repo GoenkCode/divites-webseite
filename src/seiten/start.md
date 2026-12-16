@@ -13,15 +13,15 @@
 <section class="band band--tief">
 <div class="stimmen" data-stimmen>
 <figure class="stimme">
-<p>Insgesamt war ein niveauvolles und emotional packendes Konzert auf Topniveau zu erleben: eine reine Freude.</p>
-<figcaption>Gießener Anzeiger</figcaption>
+<p>Mit Spielfreude und technischer Präzision verbinden die vier Musiker klassische Klangkultur mit der Energie moderner Filmmusik.</p>
+<figcaption>Wiesbadener Kurier</figcaption>
 </figure>
 <figure class="stimme">
 <p>Super performance, musikalisch einwandfrei und jedem zu empfehlen. Ein klasse Abend. Gerne kommen wir wieder.</p>
 <figcaption>Dirk E., Google-Rezension</figcaption>
 </figure>
 <figure class="stimme">
-<p>Das Quartett musizierte außerordentlich präzise, vor allem jedoch mit enormer Hingabe. Und das Publikum applaudierte sofort kräftig.</p>
+<p>Insgesamt war ein niveauvolles und emotional packendes Konzert auf Topniveau zu erleben: eine reine Freude.</p>
 <figcaption>Gießener Anzeiger</figcaption>
 </figure>
 <figure class="stimme">
@@ -43,6 +43,14 @@
 <figure class="stimme">
 <p>War ein super Event, Rock und Klassik passt zusammen</p>
 <figcaption>Anja L., Google-Rezension</figcaption>
+</figure>
+<figure class="stimme">
+<p>Der begeisterte Applaus macht eine Zugabe unvermeidlich.</p>
+<figcaption>Wiesbadener Kurier</figcaption>
+</figure>
+<figure class="stimme">
+<p>Das Quartett musizierte außerordentlich präzise, vor allem jedoch mit enormer Hingabe. Und das Publikum applaudierte sofort kräftig.</p>
+<figcaption>Gießener Anzeiger</figcaption>
 </figure>
 </div>
 </section>
