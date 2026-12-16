@@ -860,6 +860,16 @@ main > h1 + .besetzung { border-top: 0; margin-top: 0; padding-top: 0; }
 .portraet { filter: grayscale(1); }
 .besetzung .mitglied .mitglied__mehr { margin-top: .6rem; font-size: .875rem; }
 
+/* Presse auf der Ensemble-Seite (16.12.2026): gleiche Spalten wie die
+   Besetzung, Zitate im Stil der Stimmen, je Artikel ein Link. */
+.presse__liste { display: grid; gap: var(--s4); }
+.presse .stimme p + p { margin-top: var(--s1); }
+.presse .stimme:first-child { border-top: 0; padding-top: 0; }
+.presse .stimme figcaption a { color: inherit; }
+.presse__hinweis {
+  margin: 0; font-family: var(--grotesk); font-size: .75rem; color: var(--tinte-matt);
+}
+
 @media (max-width: 64rem) {
   .monat { padding-left: var(--s2); padding-right: var(--s2); }
   .besetzung { width: calc(100% - 2 * var(--s2)); grid-template-columns: 1fr; gap: var(--s2); }
