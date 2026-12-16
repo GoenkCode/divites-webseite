@@ -120,3 +120,19 @@
 </li>
 </ul>
 </section>
+
+<section class="besetzung presse">
+<h2 class="besetzung__instrument">Presse</h2>
+<div class="presse__liste">
+<figure class="stimme">
+<p>Mit Spielfreude und technischer Präzision verbinden die vier Musiker klassische Klangkultur mit der Energie moderner Filmmusik.</p>
+<p>Der begeisterte Applaus macht eine Zugabe unvermeidlich.</p>
+<figcaption>Wiesbadener Kurier, 14.12.2026 · <a href="https://www.wiesbadener-kurier.de/lokales/kreis-rheingau-taunus/geisenheim-kreis-rheingau-taunus/streichquartett-spielt-filmmusik-in-schloss-johannisberg-6713967" rel="noopener">Zum Artikel</a></figcaption>
+</figure>
+<figure class="stimme">
+<p>Insgesamt war ein niveauvolles und emotional packendes Konzert auf Topniveau zu erleben: eine reine Freude.</p>
+<p>Das Quartett musizierte außerordentlich präzise, vor allem jedoch mit enormer Hingabe.</p>
+<figcaption>Gießener Anzeiger, 11.02.2025 · <a href="https://www.giessener-anzeiger.de/stadt-giessen/hollywood-in-giessen-93566629.html" rel="noopener">Zum Artikel</a></figcaption>
+</figure>
+</div>
+</section>

@@ -120,3 +120,20 @@
 </li>
 </ul>
 </section>
+
+<section class="besetzung presse">
+<h2 class="besetzung__instrument">Press</h2>
+<div class="presse__liste">
+<figure class="stimme">
+<p>With joy in playing and technical precision, the four musicians combine classical sound with the energy of modern film music.</p>
+<p>The enthusiastic applause makes an encore inevitable.</p>
+<figcaption>Wiesbadener Kurier, 14 Dec 2026 · <a href="https://www.wiesbadener-kurier.de/lokales/kreis-rheingau-taunus/geisenheim-kreis-rheingau-taunus/streichquartett-spielt-filmmusik-in-schloss-johannisberg-6713967" rel="noopener">Article (German)</a></figcaption>
+</figure>
+<figure class="stimme">
+<p>All in all, a sophisticated and emotionally gripping concert of the highest calibre: a pure joy.</p>
+<p>The quartet played with extraordinary precision, but above all with enormous devotion.</p>
+<figcaption>Gießener Anzeiger, 11 Feb 2025 · <a href="https://www.giessener-anzeiger.de/stadt-giessen/hollywood-in-giessen-93566629.html" rel="noopener">Article (German)</a></figcaption>
+</figure>
+<p class="presse__hinweis">Quotes translated from German.</p>
+</div>
+</section>
