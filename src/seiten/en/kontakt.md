@@ -19,6 +19,6 @@ Four details are enough for a reply: date, venue, occasion and how long you woul
 A short, informal email to [info@danilkovich.com](mailto:info@danilkovich.com) will do.
 
 <div class="bildpaar">
-<img class="bildpaar__bild" src="bilder/quartett_kurhaus_profil.jpg" width="1600" height="1200" loading="lazy" alt="The quartet in profile on the stage of the empty Kurhaus hall, looking up into the vaulted ceiling">
-<img class="bildpaar__bild" src="bilder/quartett_literaturhaus_abendgarderobe.jpg" width="1600" height="2133" loading="lazy" alt="Four members of the ensemble in evening dress on the staircase of the Literaturhaus Frankfurt">
+<img class="bildpaar__bild" src="bilder/quartett_kurhaus_profil.jpg" sizes="(max-width: 40rem) 100vw, 40rem" width="1600" height="1200" loading="lazy" alt="The quartet in profile on the stage of the empty Kurhaus hall, looking up into the vaulted ceiling">
+<img class="bildpaar__bild" src="bilder/quartett_literaturhaus_abendgarderobe.jpg" sizes="(max-width: 40rem) 100vw, 23rem" width="1600" height="2133" loading="lazy" alt="Four members of the ensemble in evening dress on the staircase of the Literaturhaus Frankfurt">
 </div>

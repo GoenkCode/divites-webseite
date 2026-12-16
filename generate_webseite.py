@@ -1018,9 +1018,12 @@ def sitemap(heute):
     zeilen = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for sprache in SPRACHEN:
+        # Ohne lastmod (16.12.2026). Bis dahin trug jede Seite das Datum
+        # des letzten Exports, auch wenn sich an ihr nichts geaendert hatte.
+        # Google wertet lastmod nur, wenn es stimmt, und ignoriert es sonst
+        # fuer die ganze Sitemap. Kein Datum ist ehrlicher als ein falsches.
         for name, _, _, _, _ in SEITEN:
-            zeilen.append("  <url><loc>%s</loc><lastmod>%s</lastmod></url>"
-                          % (seiten_url(name, sprache), heute.isoformat()))
+            zeilen.append("  <url><loc>%s</loc></url>" % seiten_url(name, sprache))
     zeilen.append("</urlset>")
     return "\n".join(zeilen) + "\n"
 
@@ -1321,9 +1324,15 @@ def bilder_kopieren(quelle, ziel, maxbreite=2000):
     # Das Vorschaubild wird erzeugt und liegt deshalb nicht in der Quelle.
     # Ohne diese Ausnahme wuerde es hier jedes Mal geloescht.
     bekannt = set(dateien) | {OG_DATEI}
+    staemme = {os.path.splitext(d)[0] for d in dateien}
     for f in os.listdir(ziel):
-        if f not in bekannt and os.path.isfile(os.path.join(ziel, f)):
-            os.remove(os.path.join(ziel, f))
+        if f in bekannt or not os.path.isfile(os.path.join(ziel, f)):
+            continue
+        # WebP-Fassungen aus srcset_setzen() gehoeren zu ihrer Quelle.
+        stamm = re.sub(r"-\d+$", "", os.path.splitext(f)[0])
+        if f.endswith(".webp") and stamm in staemme:
+            continue
+        os.remove(os.path.join(ziel, f))
     for f in dateien:
         bild = Image.open(os.path.join(quelle, f))
         # EXIF-Drehung anwenden. Viele Kameras speichern Hochformat als
@@ -1351,9 +1360,66 @@ def bilder_kopieren(quelle, ziel, maxbreite=2000):
         # Das Schaerfen steht hier und nicht in den Vault-Dateien: zweimal
         # geschaerft gibt Saeume an Kontrastkanten, und welche Datei schon
         # durch war, sieht man ihr nicht an.
+        roh = bild
         bild = bild.filter(ImageFilter.UnsharpMask(radius=1.2, percent=100, threshold=3))
         bild.save(os.path.join(ziel, f), quality=84, optimize=True, progressive=True)
+        # Kleinere Fassungen fuer srcset (16.12.2026). Das Startbild wog
+        # 600 KB und wird auf dem Handy mit hoechstens 26rem gezeigt; dort
+        # reicht ein Bruchteil. Welche Fassung geladen wird, entscheidet der
+        # Browser anhand von sizes, siehe srcset_setzen(). Varianten, die
+        # niemand braucht, kosten nur Platz im Generat.
+        # Als WebP: beim Startbild, einem dunklen, koernigen Saalfoto, halb
+        # so gross wie JPEG in gleicher Guete. Ungeschaerft, weil Schaerfen
+        # das Korn betont und die Datei wieder aufblaest. Das src bleibt
+        # JPEG; nur wer WebP kann, waehlt aus dem srcset.
+        stamm = os.path.splitext(f)[0]
+        if roh.width > VARIANTEN_BREITEN[0]:
+            roh.save(os.path.join(ziel, "%s.webp" % stamm), quality=75, method=6)
+            for b in VARIANTEN_BREITEN:
+                if b >= roh.width:
+                    continue
+                klein = roh.resize((b, int(roh.height * b / float(roh.width))), Image.LANCZOS)
+                klein.save(os.path.join(ziel, "%s-%d.webp" % (stamm, b)), quality=75, method=6)
     return len(dateien)
+
+
+# Breiten der verkleinerten Fassungen. 640 fuers Handy, 960 fuer Handys
+# mit hoher Punktdichte und schmale Tablets, 1280 dazwischen bis zum
+# Original.
+VARIANTEN_BREITEN = (640, 960, 1280)
+
+
+def srcset_setzen(inhalt, ausgabe):
+    """
+    Ergaenzt srcset an jedem <img>, das ein sizes-Attribut traegt.
+
+    Opt-in ueber sizes, weil nur die Seite weiss, wie breit ein Bild
+    erscheint. Ohne sizes nimmt der Browser 100vw an und laedt auf dem
+    Desktop wieder das groesste Bild -- dann lieber gar kein srcset.
+    """
+    def _img(m):
+        tag = m.group(0)
+        if "srcset=" in tag or "sizes=" not in tag:
+            return tag
+        src = re.search(r'src="(bilder/([^"?]+))(\?v=[0-9a-f]+)?"', tag)
+        if not src:
+            return tag
+        datei = src.group(2)
+        stamm = os.path.splitext(datei)[0]
+        voll = os.path.join(ausgabe, "bilder", "%s.webp" % stamm)
+        if not os.path.isfile(voll):
+            return tag
+        teile = []
+        for b in VARIANTEN_BREITEN:
+            pfad = os.path.join(ausgabe, "bilder", "%s-%d.webp" % (stamm, b))
+            if os.path.isfile(pfad):
+                teile.append("bilder/%s-%d.webp?v=%s %dw" % (stamm, b, fingerabdruck(pfad), b))
+        from PIL import Image
+        with Image.open(voll) as v:
+            breite = v.width
+        teile.append("bilder/%s.webp?v=%s %dw" % (stamm, fingerabdruck(voll), breite))
+        return tag.replace(src.group(0), '%s srcset="%s"' % (src.group(0), ", ".join(teile)), 1)
+    return re.sub(r"<img\b[^>]*>", _img, inhalt)
 
 
 def main():
@@ -1427,6 +1493,7 @@ def main():
                 v = fingerabdruck(os.path.join(args.ausgabe, "bilder", os.path.basename(datei)))
                 return 'src="%s?v=%s"' % (datei, v) if v else m.group(0)
             inhalt = re.sub(r'src="(bilder/[^"?]+)"', _bild_v, inhalt)
+            inhalt = srcset_setzen(inhalt, args.ausgabe)
             inhalt = inhalt.replace("<p>{{TERMINE}}</p>", listen[sprache][0])
             inhalt = inhalt.replace("<p>{{TERMINE_KURZ}}</p>", listen[sprache][1])
             inhalt = inhalt.replace("<p>{{PROGRAMME}}</p>", programme_html(termine))
@@ -1455,6 +1522,32 @@ def main():
                             braucht_filter=("{{TERMINE}}" in roh), jsonld=jsonld,
                             suchtitel=suchtitel, sprache=sprache))
             gebaut += 1
+
+        # Fehlerseite (16.12.2026). GitHub Pages liefert bei unbekannten
+        # Adressen 404.html aus, sonst seine eigene Seite ohne Weg zurueck.
+        # Sie erscheint unter jeder beliebigen Adresse, auch /en/a/b/c --
+        # deshalb alle Verweise absolut. Kein canonical, kein hreflang,
+        # kein Vorschaubild, noindex: Eine Fehlerseite gehoert in keinen
+        # Index.
+        fehler = ('<h1>Seite nicht gefunden</h1>\n'
+                  '<p>Diese Adresse gibt es nicht oder nicht mehr. Weiter zur '
+                  '<a href="index.html">Startseite</a> oder zu den '
+                  '<a href="termine.html">Konzertterminen</a>.</p>\n'
+                  '<p lang="en">Page not found. Go to the '
+                  '<a href="en/">English home page</a> or the '
+                  '<a href="en/concerts.html">concert dates</a>.</p>')
+        seite = seite_bauen(vorlage, "impressum", "Seite nicht gefunden",
+                            "Seite nicht gefunden.", fehler, False, sprache="de")
+        seite = re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>\s*', "", seite)
+        seite = re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>\s*', "", seite)
+        seite = seite.replace(' aria-current="page"', "")
+        # Der Sprachumschalter zeigte sonst auf das englische Impressum.
+        seite = seite.replace('href="../en/legal-notice.html"', 'href="en/"') \
+                     .replace('href="en/legal-notice.html"', 'href="en/"')
+        seite = re.sub(r'(<meta charset="[^"]*">)', r'\1\n<meta name="robots" content="noindex">', seite, count=1)
+        seite = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|tel:|data:)([^"]+)"', r'\1="/\2"', seite)
+        io.open(os.path.join(args.ausgabe, "404.html"), "w", encoding="utf-8").write(seite)
+        erwartet.add("404.html")
 
         # statische Dateien unveraendert uebernehmen
         statisch = os.path.join(HIER, "static")

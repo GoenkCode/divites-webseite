@@ -1,7 +1,7 @@
 # The Ensemble
 
 <figure class="bildband">
-<img class="bildband__bild" src="bilder/quartett_literaturhaus_treppe.jpg" width="1600" height="1242" loading="lazy" alt="Four members of the quartet, all in black, climbing the marble staircase of the Literaturhaus Frankfurt in single file, each with one fist raised">
+<img class="bildband__bild" src="bilder/quartett_literaturhaus_treppe.jpg" sizes="(max-width: 68rem) 100vw, 64rem" width="1600" height="1242" loading="lazy" alt="Four members of the quartet, all in black, climbing the marble staircase of the Literaturhaus Frankfurt in single file, each with one fist raised">
 </figure>
 
 <section class="besetzung">

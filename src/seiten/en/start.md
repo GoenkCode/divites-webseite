@@ -5,7 +5,7 @@
 <p class="auftakt__unter">Vivaldi and Metallica. Four string instruments, no amplifiers.</p>
 </div>
 <figure class="auftakt__bild">
-<img src="bilder/quartett_kurhaus_frontal.jpg" width="1600" height="2133" fetchpriority="high" alt="The four musicians of the Divites Quartett standing with cello, viola and two violins on the stage of the empty Friedrich-von-Thiersch-Saal at the Kurhaus Wiesbaden">
+<img src="bilder/quartett_kurhaus_frontal.jpg" sizes="(max-width: 64rem) min(26rem, 100vw), 30rem" width="1600" height="2133" fetchpriority="high" alt="The four musicians of the Divites Quartett standing with cello, viola and two violins on the stage of the empty Friedrich-von-Thiersch-Saal at the Kurhaus Wiesbaden">
 </figure>
 </div>
 </section>
